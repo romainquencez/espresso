@@ -1,0 +1,31 @@
+:root {
+  /* Primary color */
+  --bulma-primary-h: 24.64deg;
+  --bulma-primary-s: 33.73%;
+  --bulma-primary-l: 32.55%;
+
+  /* Link color */
+  --bulma-link-h: 204.64deg;
+  --bulma-link-s: 33.73%;
+  --bulma-link-l: 32.55%;
+
+  /* Success color */
+  --bulma-success-h: 144.64deg;
+  --bulma-success-s: 33.73%;
+  --bulma-success-l: 32.55%;
+
+  /* Warning color */
+  --bulma-warning-h: 54.46deg;
+  --bulma-warning-s: 34.03%;
+  --bulma-warning-l: 37.45%;
+
+  /* Danger color */
+  --bulma-danger-h: 354.68deg;
+  --bulma-danger-s: 95.18%;
+  --bulma-danger-l: 32.55%;
+
+  /* Info color */
+  --bulma-info-h: 174.64deg;
+  --bulma-info-s: 33.73%;
+  --bulma-info-l: 32.55%;
+}

@@ -1,0 +1,39 @@
+services:
+  # PHP
+  back:
+    build: back
+    environment:
+      docker: "true"
+    env_file:
+      - back/.env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./back:/var/www
+
+  # VueJS
+  front:
+    build: ./front
+    env_file:
+      - ./front/.env
+    volumes:
+      - './front:/opt/app'
+      # Enables a much faster start/reload.
+      - '/app/node_modules'
+    ports:
+      - "5173:5173"
+
+  # MySQL
+  db:
+    image: mysql
+    ports:
+      - "3306:3306"
+    env_file:
+      - ./.env
+    volumes:
+      - mysql:/var/lib/mysql
+
+volumes:
+  mysql:
+  logs:
+    driver: local

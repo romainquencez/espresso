@@ -1,0 +1,22 @@
+/* Tabs */
+.b-tabs section.tab-content {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Thumbnails */
+ .is-thumbnail {
+   border-radius: 0 6px 6px 0;
+   background-size: cover;
+   background-color: #ddd;
+   background-position: center;
+ }
+
+.has-no-vertical-padding {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.navbar-item hr {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
