@@ -1,4 +1,6 @@
 :root {
+  --bulma-card-content-padding: 5rem;
+
   /* Primary color */
   --bulma-primary-h: 24.64deg;
   --bulma-primary-s: 33.73%;
