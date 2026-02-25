@@ -1,8 +1,30 @@
 version: 2
 updates:
 - package-ecosystem: composer
-  directory: "/"
+  directory: "/back"
   schedule:
-    interval: monthly
+    interval: weekly
   open-pull-requests-limit: 10
   versioning-strategy: increase
+  groups:
+      composer:
+        patterns:
+          - "*"
+
+- package-ecosystem: npm
+    directory: "/front"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm:
+        patterns:
+          - "*"
+
+- package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      gh-actions:
+        patterns:
+          - "*"
