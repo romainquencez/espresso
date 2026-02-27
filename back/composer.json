@@ -4,6 +4,7 @@
     "slim/psr7": "1.8.*",
     "ext-json": "*",
     "robmorgan/phinx": "^0.16.10",
-    "monolog/monolog": "^3.10"
+    "monolog/monolog": "^3.10",
+    "simplepie/simplepie": "^1.9"
   }
 }

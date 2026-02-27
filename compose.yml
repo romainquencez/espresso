@@ -7,9 +7,10 @@ services:
     env_file:
       - back/.env
     ports:
-      - "8080:8080"
+      - "8000:8000"
     volumes:
       - ./back:/var/www
+      - '/opt/app/vendor'
 
   # VueJS
   front:
@@ -19,7 +20,7 @@ services:
     volumes:
       - './front:/opt/app'
       # Enables a much faster start/reload.
-      - '/app/node_modules'
+      - '/opt/app/node_modules'
     ports:
       - "5173:5173"
 
