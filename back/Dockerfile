@@ -1,4 +1,4 @@
-FROM php:8
+FROM php:8.3-alpine
 
 WORKDIR /var/www
 
@@ -8,15 +8,12 @@ COPY --from=composer/composer:latest-bin /composer /usr/bin/composer
 
 COPY . .
 
-# mises à jour apt et installation des dépendances de Composer
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    apt-get install zip unzip -y && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*  && \
-    composer install
+# installation des dépendances de Composer
+RUN composer install
 
 ENV PATH="${PATH}:/var/www/vendor/bin"
 
+EXPOSE 8000
+
 # commande du serveur dev
-CMD ["php", "-S", "0.0.0.0:8080", "-t", "public"]
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
