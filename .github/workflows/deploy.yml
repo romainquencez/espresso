@@ -51,7 +51,16 @@ jobs:
         working-directory: ./back
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
-      # 4. Déploiement via rsync + SSH
+      # 4. Préparer le dossier à déployer
+      # Exemple : on veut envoyer le back + le dist du front dans ./deploy
+      - name: Prepare deploy directory
+        run: |
+          mkdir deploy
+          cp -r ./back/src/* ./deploy
+          cp -r ./back/vendor ./deploy
+          cp -r ./front/dist/* ./deploy
+
+      # 5. Déploiement via rsync + SSH
       - name: Deploy via SSH (rsync)
         uses: easingthemes/ssh-deploy@main
         with:
@@ -62,7 +71,7 @@ jobs:
           TARGET: "/var/www"                    # répertoire distant
           ARGS: "-rltgoDzvO --delete"           # options rsync
 
-      # 5. Migrations
+      # 6. Migrations
       - name: Migrate
         uses: appleboy/ssh-action@v1.2.4
         with:
@@ -71,7 +80,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: ./migrate.sh
 
-      # 6. Création de la release sur GitHub
+      # 7. Création de la release sur GitHub
       - name: Create GitHub release
         uses: ncipollo/release-action@v1
         with:
