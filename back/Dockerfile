@@ -19,4 +19,4 @@ ENV PATH="${PATH}:/var/www/vendor/bin"
 EXPOSE 8000
 
 # commande du serveur dev
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "html"]

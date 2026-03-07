@@ -19,13 +19,5 @@ return [
             // Doesn't do anything when 'logErrors' is false.
             'logErrorDetails' => true,
         ],
-
-        // DB
-        'db' => [
-            'host' => 'localhost',
-            'database' => 'test',
-            'user' => 'root',
-            'password' => 'root',
-        ]
     ]
 ];
