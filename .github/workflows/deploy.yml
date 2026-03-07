@@ -48,6 +48,7 @@ jobs:
           php-version: '8.3'
 
       - name: Install Composer dependencies
+        working-directory: ./back
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
       # 4. Déploiement via rsync + SSH
