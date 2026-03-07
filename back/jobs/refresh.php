@@ -1,6 +1,6 @@
 <?php
 
-require_once "./helpers/pdo.php";
+require_once "../helpers/pdo.php";
 require __DIR__ . '/../vendor/autoload.php';
 
 // désactive les messages warning deprecated
