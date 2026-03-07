@@ -37,8 +37,6 @@ foreach ($feeds as $feed) {
 
     $pie = new SimplePie();
     $pie->set_feed_url($feed["feed_url"]);
-    $pie->set_cache_location('../cache');
-    $pie->enable_cache();
     $pie->init();
     $pie->handle_content_type();
 
