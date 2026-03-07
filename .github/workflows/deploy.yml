@@ -1,0 +1,86 @@
+name: Déploiement
+on:
+  # Push events to matching v*, i.e. v1.0, v20.15.10
+  push:
+    tags:
+      - 'v*'
+
+  # Build and deploy manually
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: 'Nom de la version'
+        default: ''
+        required: true
+        type: string
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Récupérer le code
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Create GitHub release
+        id: ghrelease
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          generateReleaseNotes: true
+
+      # 2. Build du front VueJS
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install frontend dependencies
+        working-directory: ./front
+        run: npm ci
+
+      - name: Build VueJS
+        working-directory: ./front
+        run: npm run build-only
+        env:
+          VITE_TITLE: ${{ vars.VITE_TITLE }}
+          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_VERSION: ${{ github.ref_name }}
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+
+      # 3. Installer les dépendances Composer (PHP)
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      # 4. Déploiement via rsync + SSH
+      - name: Deploy via SSH (rsync)
+        uses: easingthemes/ssh-deploy@main
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          SOURCE: "./"                       # ce qu’on envoie
+          TARGET: "/var/www"                    # répertoire distant
+          ARGS: "-rltgoDzvO --delete"           # options rsync
+
+      # 5. Migrations
+      - name: Migrate
+        uses: appleboy/ssh-action@v1.2.4
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ${{ secrets.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: ./migrate.sh
+
+      # 6. Création de la release sur GitHub
+      - name: Create GitHub release
+        id: ghrelease
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          generateReleaseNotes: true
