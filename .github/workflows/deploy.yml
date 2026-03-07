@@ -49,16 +49,15 @@ jobs:
 
       - name: Install Composer dependencies
         working-directory: ./back
-        run: composer install --no-dev --optimize-autoloader --no-interaction
+        run: composer i --no-dev --optimize-autoloader -q
 
       # 4. Préparer le dossier à déployer
-      # Exemple : on veut envoyer le back + le dist du front dans ./deploy
-      - name: Prepare deploy directory
+      # Exemple : on veut envoyer le back + le dist du front dans ./www
+      - name: Prepare www directory
         run: |
-          mkdir deploy
-          cp -r ./back/src/* ./deploy
-          cp -r ./back/vendor ./deploy
-          cp -r ./front/dist/* ./deploy
+          mkdir www
+          cp -r ./back/* ./www
+          cp -r ./front/dist/* ./www/html
 
       # 5. Déploiement via rsync + SSH
       - name: Deploy via SSH (rsync)
@@ -67,9 +66,10 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
-          SOURCE: "./"                       # ce qu’on envoie
+          SOURCE: "./www"                       # ce qu’on envoie
           TARGET: "/var/www"                    # répertoire distant
           ARGS: "-rltgoDzvO --delete"           # options rsync
+          EXCLUDE: ".env, Dockerfile"
 
       # 6. Migrations
       - name: Migrate
