@@ -22,13 +22,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Create GitHub release
-        id: ghrelease
-        uses: ncipollo/release-action@v1
-        with:
-          allowUpdates: true
-          generateReleaseNotes: true
-
       # 2. Build du front VueJS
       - name: Setup Node
         uses: actions/setup-node@v6
@@ -79,7 +72,6 @@ jobs:
 
       # 6. Création de la release sur GitHub
       - name: Create GitHub release
-        id: ghrelease
         uses: ncipollo/release-action@v1
         with:
           allowUpdates: true
