@@ -6,9 +6,9 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
 use Slim\Factory\AppFactory;
 
-require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../helpers/pdo.php';
-require __DIR__ . '/../queries/items.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/../../helpers/pdo.php';
+require __DIR__ . '/../../queries/items.php';
 
 // Instantiate app
 $app = AppFactory::create();
