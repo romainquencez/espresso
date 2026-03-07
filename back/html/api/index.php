@@ -13,7 +13,7 @@ require __DIR__ . '/../../queries/items.php';
 // Instantiate app
 $app = AppFactory::create();
 
-$app->setBasePath(getenv('BASE_PATH'));
+$app->setBasePath('/api');
 
 // Add Error Handling Middleware
 $app->addErrorMiddleware(true, false, false);
