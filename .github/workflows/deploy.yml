@@ -38,7 +38,7 @@ jobs:
         env:
           VITE_TITLE: ${{ vars.VITE_TITLE }}
           VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
-          VITE_VERSION: ${{ github.ref_name }}
+          VITE_VERSION: ${{ inputs.reference || github.ref_name }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       # 3. Installer les dépendances Composer (PHP)
@@ -79,7 +79,7 @@ jobs:
           host: ${{ secrets.REMOTE_HOST }}
           username: ${{ secrets.REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: ./migrate.sh
+          script: flyway migrate
 
       # 7. Création de la release sur GitHub
       - name: Create GitHub release
@@ -87,3 +87,4 @@ jobs:
         with:
           allowUpdates: true
           generateReleaseNotes: true
+          tag: ${{ inputs.reference || github.ref_name }}
