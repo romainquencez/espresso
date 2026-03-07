@@ -1,0 +1,10 @@
+:root {
+  --color-primary: hsl(24.64 33.73 32.55);
+  --color-link: hsl(204.64 33.73 32.55);
+  --color-success: hsl(144.64 33.73 32.55);
+  --color-warning: hsl(54.46 34.03 37.45);
+  --color-danger: hsl(354.68 95.18 32.55);
+  --color-info: hsl(174.64 33.73 32.55);
+  --color-white: hsl(0, 0%, 100%);
+  --color-silver: #ddd;
+}

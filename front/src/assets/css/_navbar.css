@@ -1,0 +1,21 @@
+.navbar {
+  position: sticky;
+  display: flex;
+  align-items: stretch;
+  padding: 1rem;
+}
+.navbar__brand {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.navbar__title {
+  font-family: Hunters, Helvetica, Arial, sans-serif;
+  color: var(--color-primary);
+  font-size: 2.5rem;
+}
+.navbar__logo {
+  width: 2rem;
+  height: 2rem;
+  fill: var(--color-primary);
+}

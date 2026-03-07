@@ -1,6 +1,9 @@
 /* base */
-@import './base/_variables.css';
-@import './base/_typography.css';
+@import '_reset.css';
+@import '_a11y.css';
+@import '_typography.css';
+@import '_variables.css';
+@import '_common.css';
 
 /* components */
-@import './buefy.css';
+@import '_navbar.css';

@@ -5,7 +5,7 @@ services:
     environment:
       docker: "true"
     env_file:
-      - back/.env
+      - ./back/.env
     ports:
       - "8000:8000"
     volumes:
@@ -26,12 +26,23 @@ services:
 
   # Postgres
   postgres:
-    image: postgres:18-alpine
+    image: postgres:16-alpine
     ports:
       - "5432:5432"
+    env_file: ./sql/.env
     volumes:
       - postgres:/var/lib/postgresql
       - ./sql/dumps:/mnt/dumps
+
+  # Flyway
+  flyway:
+    image: flyway/flyway:12-alpine
+    command: -connectRetries=60 migrate
+    env_file: ./sql/.env
+    depends_on:
+      - postgres
+    volumes:
+      - ./sql/migrations:/flyway/sql:ro
 
 volumes:
   postgres:

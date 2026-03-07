@@ -2,6 +2,3 @@
   font-family: "Hunters";
   src: local("Hunters"), url("@/assets/fonts/hunters.otf") format("opentype");
 }
-.is-family-hunters {
-  font-family: Hunters, Helvetica, Arial, sans-serif;
-}

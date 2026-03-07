@@ -1,4 +1,4 @@
-FROM php:8.3-alpine
+FROM php:8.3-fpm-alpine
 
 WORKDIR /var/www
 
@@ -8,8 +8,11 @@ COPY --from=composer/composer:latest-bin /composer /usr/bin/composer
 
 COPY . .
 
-# installation des dépendances de Composer
-RUN composer install
+# installation des dépendances et Composer
+RUN apk update && \
+    apk add --no-cache libpq-dev && \
+    docker-php-ext-install pdo pgsql pdo_pgsql && \
+    composer install
 
 ENV PATH="${PATH}:/var/www/vendor/bin"
 
