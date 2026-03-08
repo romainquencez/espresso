@@ -8,6 +8,7 @@
       :title="item.title"
       :description="item.description"
       :enclosures="item.enclosures"
+      :published-date="item.published_date"
     />
   </div>
 </template>
