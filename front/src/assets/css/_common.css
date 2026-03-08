@@ -6,6 +6,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  align-items: center;
   padding: 2rem .75rem;
   background-color: var(--color-silver);
 }
@@ -18,6 +19,7 @@ body {
   flex-direction: column;
   gap: .75rem;
   padding: 1.25rem;
+  max-width: 600px;
 
   &:not(.card--enclosure) {
     padding-top: 1rem;
