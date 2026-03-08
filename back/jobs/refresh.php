@@ -1,7 +1,14 @@
 <?php
 
+require_once __DIR__ . '/../helpers/config.php';
 require_once __DIR__ . '/../helpers/pdo.php';
 require __DIR__ . '/../vendor/autoload.php';
+
+// vérification du dossier de cache
+global $SIMPLEPIE_CACHE;
+if (!file_exists($SIMPLEPIE_CACHE)) {
+    mkdir($SIMPLEPIE_CACHE, 0777, true);
+}
 
 // désactive les messages warning deprecated
 error_reporting(E_ALL ^ E_DEPRECATED);
@@ -37,6 +44,8 @@ foreach ($feeds as $feed) {
 
     $pie = new SimplePie();
     $pie->set_feed_url($feed["feed_url"]);
+    $pie->set_cache_location($SIMPLEPIE_CACHE);
+    $pie->enable_cache();
     $pie->init();
     $pie->handle_content_type();
 
