@@ -1,5 +1,6 @@
 body {
   font-family: Inter, "SF Pro", "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: var(--body-bg-color);
 }
 
 .timeline {
@@ -8,12 +9,13 @@ body {
   gap: 2rem;
   align-items: center;
   padding: 2rem .75rem;
-  background-color: var(--color-silver);
+  background-color: var(--timeline-bg-color);
 }
 
 .card {
   border-radius: 1.5rem;
-  background-color: var(--color-white);
+  background-color: var(--card-bg-color);
+  color: var(--card-text-color);
   overflow: hidden;
   display: flex;
   flex-direction: column;
