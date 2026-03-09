@@ -12,11 +12,11 @@ jobs:
       - uses: actions/checkout@v6
         name: Check out repository code
       - name: Install npm requirements
-        working-directory: services/front
+        working-directory: front
         run: npm ci
       - name: ES Lint
-        working-directory: services/front
+        working-directory: front
         run: npm run lint
       - name: Test Vue build
-        working-directory: services/front
+        working-directory: front
         run: npm run build-only
