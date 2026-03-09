@@ -10,21 +10,23 @@
   --color-black: hsl(0, 0%, 0%);
   --color-silver: hsl(0, 0%, 86.67%);
   --color-grey: hsl(0, 0%, 46.67%);
-  --color-brown: hsl(24.64 33.73 40%);
 
   /* éléments en mode clair */
   --body-bg-color: var(--color-white);
   --timeline-bg-color: var(--color-silver);
   --card-bg-color: var(--color-white);
   --card-text-color: var(--color-black);
-  --navbar-text-color: var(--color-primary);
+  --navbar-text-color: var(--color-black);
+  --navbar-bg-color: var(--color-white);
 
   /* éléments en mode sombre */
   @media (prefers-color-scheme: dark) {
+    --color-primary: hsl(24.64 33.73 40%);
     --body-bg-color: var(--color-black);
     --timeline-bg-color: var(--color-grey);
     --card-bg-color: var(--color-black);
     --card-text-color: var(--color-white);
-    --navbar-text-color: var(--color-brown);
+    --navbar-text-color: var(--color-white);
+    --navbar-bg-color: var(--color-black);
   }
 }
