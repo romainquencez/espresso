@@ -12,19 +12,19 @@ updates:
           - "*"
 
 - package-ecosystem: npm
-    directory: "/front"
-    schedule:
-      interval: "weekly"
-    groups:
-      npm:
-        patterns:
-          - "*"
+  directory: "/front"
+  schedule:
+    interval: "weekly"
+  groups:
+    npm:
+      patterns:
+        - "*"
 
 - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    groups:
-      gh-actions:
-        patterns:
-          - "*"
+  directory: "/"
+  schedule:
+    interval: "weekly"
+  groups:
+    gh-actions:
+      patterns:
+        - "*"
