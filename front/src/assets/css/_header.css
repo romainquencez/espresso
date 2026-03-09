@@ -8,7 +8,7 @@
 }
 .header__brand {
   display: flex;
-  gap: .5rem;
+  gap: 0.5rem;
   align-items: center;
 }
 .header__title {

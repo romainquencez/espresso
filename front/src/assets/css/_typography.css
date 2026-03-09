@@ -1,4 +1,6 @@
 @font-face {
-  font-family: "Hunters";
-  src: local("Hunters"), url("@/assets/fonts/hunters.otf") format("opentype");
+  font-family: 'Hunters';
+  src:
+    local('Hunters'),
+    url('@/assets/fonts/hunters.otf') format('opentype');
 }
