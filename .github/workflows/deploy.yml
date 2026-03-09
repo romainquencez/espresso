@@ -74,7 +74,7 @@ jobs:
 
       # 6. Migrations
       - name: Migrate
-        uses: appleboy/ssh-action@v1.2.4
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.REMOTE_HOST }}
           username: ${{ secrets.REMOTE_USER }}
