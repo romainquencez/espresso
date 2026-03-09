@@ -1,0 +1,22 @@
+name: Tests front
+on:
+  pull_request:
+    paths:
+      - "front/**"
+      - ".github/workflows/tests-front.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: node:24-alpine
+    steps:
+      - uses: actions/checkout@v6
+        name: Check out repository code
+      - name: Install npm requirements
+        working-directory: services/front
+        run: npm ci
+      - name: ES Lint
+        working-directory: services/front
+        run: npm run lint
+      - name: Test Vue build
+        working-directory: services/front
+        run: npm run build-only
