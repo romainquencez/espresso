@@ -17,6 +17,9 @@ jobs:
       - name: ES Lint
         working-directory: front
         run: npm run lint
+      - name: Prettier
+        working-directory: front
+        run: npm run format
       - name: Test Vue build
         working-directory: front
         run: npm run build-only
