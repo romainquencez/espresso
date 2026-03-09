@@ -46,7 +46,7 @@ import { PhClock, PhCoffeeBean } from '@phosphor-icons/vue'
 import frenchDate from '@/mixins/getFrenchDate.ts'
 import frenchTime from '@/mixins/getFrenchTime.ts'
 
-const props = defineProps({
+defineProps({
   title: {
     type: String,
     required: true,
@@ -73,11 +73,11 @@ const props = defineProps({
   },
 })
 
-async function share() {
-  await navigator.share({
-    url: props.permalink,
-    title: props.title,
-    text: props.content,
-  })
-}
+// async function share() {
+//   await navigator.share({
+//     url: props.permalink,
+//     title: props.title,
+//     text: props.content,
+//   })
+// }
 </script>
