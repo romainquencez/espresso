@@ -38,6 +38,7 @@ jobs:
         env:
           VITE_TITLE: ${{ vars.VITE_TITLE }}
           VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_URL: ${{ vars.VITE_URL }}
           VITE_VERSION: ${{ inputs.reference || github.ref_name }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
 
