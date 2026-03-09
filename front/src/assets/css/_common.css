@@ -1,5 +1,7 @@
 body {
-  font-family: Inter, "SF Pro", "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family:
+    Inter, 'SF Pro', 'Segoe UI', Roboto, Oxygen, Ubuntu, 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
   background-color: var(--body-bg-color);
 }
 
@@ -8,7 +10,7 @@ body {
   flex-direction: column;
   gap: 2rem;
   align-items: center;
-  padding: 2rem .75rem;
+  padding: 2rem 0.75rem;
   background-color: var(--timeline-bg-color);
 }
 
@@ -19,7 +21,7 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: .75rem;
+  gap: 0.75rem;
   padding: 1.25rem;
   max-width: 600px;
 
@@ -35,11 +37,11 @@ body {
 .card__metadatas {
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: 0.5rem;
 }
 .card__metadata {
   display: flex;
-  gap: .25rem;
+  gap: 0.25rem;
   align-items: center;
 
   svg {
@@ -49,7 +51,7 @@ body {
   span {
     color: var(--color-grey);
     font-weight: 600;
-    font-size: .8rem;
+    font-size: 0.8rem;
   }
 }
 .card__title {
@@ -58,6 +60,6 @@ body {
   font-size: 1.4rem;
 }
 .card__description {
-  font-size: .9rem;
+  font-size: 0.9rem;
   line-height: 1.15rem;
 }
