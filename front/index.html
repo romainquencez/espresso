@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fff" />
+    <meta name="theme-color" content="%VITE_THEME_COLOR_LIGHT%" />
     <meta name="version" content="%VITE_VERSION%" />
     <meta name="description" content="%VITE_DESCRIPTION%" />
     <meta property="og:type" content="website" />
@@ -16,10 +16,16 @@
     <meta property="twitter:title" content="%VITE_TITLE%" />
     <meta property="twitter:description" content="%VITE_DESCRIPTION%" />
     <link rel="icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>%VITE_TITLE%</title>
   </head>
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <script type="text/javascript">
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+  document.querySelector('meta[name=theme-color]').setAttribute('content', event.matches ? '%VITE_THEME_COLOR_DARK%' : '%VITE_THEME_COLOR_LIGHT%');
+});
+    </script>
   </body>
 </html>
