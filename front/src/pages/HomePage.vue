@@ -1,5 +1,8 @@
 <template>
   <div class="timeline">
+    <button class="button" type="button" :disabled="loading" @click="getTimeline">
+      <span>Rafraîchir</span>
+    </button>
     <ItemCard
       v-for="item in items"
       :key="item.id"
@@ -19,10 +22,13 @@ import { onMounted, ref } from 'vue'
 import axios from '@/mixins/axios.ts'
 
 const items = ref([])
+const loading = ref(false);
 
 async function getTimeline() {
+  loading.value = true
   const response = await axios.get('timeline')
   items.value.push(...(response.data || []))
+  loading.value = false
 }
 
 onMounted(async () => {
