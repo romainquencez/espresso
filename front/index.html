@@ -23,9 +23,12 @@
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
     <script type="text/javascript">
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-  document.querySelector('meta[name=theme-color]').setAttribute('content', event.matches ? '%VITE_THEME_COLOR_DARK%' : '%VITE_THEME_COLOR_LIGHT%');
-});
+function setThemeColor() {
+  const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', isDark ? '%VITE_THEME_COLOR_DARK%' : '%VITE_THEME_COLOR_LIGHT%');
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setThemeColor);
+document.addEventListener('DOMContentLoaded', setThemeColor);
     </script>
   </body>
 </html>
