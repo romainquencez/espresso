@@ -12,6 +12,9 @@
   --color-grey: hsl(0, 0%, 40%);
 
   /* éléments en mode clair */
+  --bg-color: var(--color-white);
+  --text-color: var(--color-black);
+
   --body-bg-color: var(--color-white);
   --timeline-bg-color: var(--color-silver);
 
@@ -26,6 +29,10 @@
   /* éléments en mode sombre */
   @media (prefers-color-scheme: dark) {
     --color-primary: hsl(24.64 33.73 40%);
+
+    --bg-color: var(--color-black);
+    --text-color: var(--color-white);
+
     --body-bg-color: var(--color-black);
     --timeline-bg-color: var(--color-grey);
 
