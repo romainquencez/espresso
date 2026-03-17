@@ -21,7 +21,8 @@
   --card-bg-color: var(--color-white);
   --card-text-color: var(--color-black);
 
-  --header-bg-color: rgba(255, 255, 255, 0.75);
+  --header-bg-color: var(--color-primary);
+  --header-text-color: var(--color-white);
 
   --navbar-text-color: var(--color-black);
   --navbar-bg-color: rgba(255, 255, 255, 0.75);
@@ -39,7 +40,7 @@
     --card-bg-color: var(--color-black);
     --card-text-color: var(--color-white);
 
-    --header-bg-color: rgba(0, 0, 0, 0.75);
+    --header-text-color: var(--color-black);
 
     --navbar-text-color: var(--color-white);
     --navbar-bg-color: rgba(0, 0, 0, 0.75);
