@@ -1,18 +1,20 @@
 <template>
-  <div class="timeline">
-    <button class="button" type="button" :disabled="loading" @click="getTimeline">
-      <span>Rafraîchir</span>
-    </button>
-    <ItemCard
-      v-for="item in items"
-      :key="item.id"
-      :feed-title="item.feed_title"
-      :permalink="item.permalink"
-      :title="item.title"
-      :description="item.description"
-      :enclosures="item.enclosures"
-      :published-date="item.published_date"
-    />
+  <div class="section">
+    <div class="cards">
+      <button class="button" type="button" :disabled="loading" @click="getTimeline">
+        <span>Rafraîchir</span>
+      </button>
+      <ItemCard
+        v-for="item in items"
+        :key="item.id"
+        :feed-title="item.feed_title"
+        :permalink="item.permalink"
+        :title="item.title"
+        :description="item.description"
+        :enclosures="item.enclosures"
+        :published-date="item.published_date"
+      />
+    </div>
   </div>
 </template>
 
@@ -22,7 +24,7 @@ import { onMounted, ref } from 'vue'
 import axios from '@/mixins/axios.ts'
 
 const items = ref([])
-const loading = ref(false);
+const loading = ref(false)
 
 async function getTimeline() {
   loading.value = true

@@ -8,6 +8,7 @@ use Slim\Factory\AppFactory;
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../../helpers/pdo.php';
+require __DIR__ . '/../../queries/feeds.php';
 require __DIR__ . '/../../queries/items.php';
 
 // Instantiate app
@@ -55,6 +56,21 @@ $app->get('/timeline', function (Request $request, Response $response, array $ar
         ];
     }
     $response->getBody()->write(json_encode($items));
+    return $response;
+});
+
+$app->get('/feeds', function (Request $request, Response $response, array $args) {
+    $results = getFeeds();
+    $feeds = [];
+    foreach ($results as $result) {
+        $feeds[] = [
+            'id' => $result['id'],
+            'siteUrl' => $result['site_url'],
+            'title' => $result['title'],
+            'description' => $result['description']
+        ];
+    }
+    $response->getBody()->write(json_encode($feeds));
     return $response;
 });
 

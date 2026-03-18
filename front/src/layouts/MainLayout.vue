@@ -22,10 +22,10 @@
       <span>Recherche</span>
     </div>
 
-    <div class="navbar__item">
+    <router-link :to="{ name: 'annuaire' }" class="navbar__item">
       <PhPackage />
       <span>Annuaire</span>
-    </div>
+    </router-link>
   </nav>
 </template>
 
