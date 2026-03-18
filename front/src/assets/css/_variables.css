@@ -36,14 +36,12 @@
 
   /* éléments en mode sombre */
   @media (prefers-color-scheme: dark) {
-    --color-primary: hsl(24.64 33.73 40%);
-
     --bg-color: var(--color-black);
     --text-color: var(--color-white);
 
     --body-bg-color: var(--color-black);
 
-    --card-bg-color: var(--color-black);
+    --card-bg-color: var(--color-charcoal);
     --card-text-color: var(--color-white);
 
     --list-bg-color: var(--color-charcoal);

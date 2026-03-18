@@ -21,6 +21,7 @@
   flex: 1;
   padding: .5rem 0;
   border-radius: 1.75rem;
+  user-select: none;
 
   &.router-link-exact-active {
     background-color: var(--navbar-active-color);
