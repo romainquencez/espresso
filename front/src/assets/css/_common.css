@@ -9,61 +9,7 @@ body {
   background-color: var(--body-bg-color);
 }
 
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  align-items: center;
+.section {
   padding: 2rem 0.75rem;
-  background-color: var(--timeline-bg-color);
-}
-
-.card {
-  border-radius: 1.5rem;
-  background-color: var(--card-bg-color);
-  color: var(--card-text-color);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
-  max-width: 600px;
-
-  &:not(.card--enclosure) {
-    padding-top: 1rem;
-  }
-}
-.card__image {
-  width: calc(100% + 2.5rem);
-  height: 100%;
-  margin: -1.25rem -1.25rem 0 -1.25rem;
-}
-.card__metadatas {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.card__metadata {
-  display: flex;
-  gap: 0.25rem;
-  align-items: center;
-
-  svg {
-    fill: var(--color-grey);
-  }
-
-  span {
-    color: var(--color-grey);
-    font-weight: 600;
-    font-size: 0.8rem;
-  }
-}
-.card__title {
-  font-weight: 800;
-  line-height: 1.5rem;
-  font-size: 1.4rem;
-}
-.card__description {
-  font-size: 0.9rem;
-  line-height: 1.15rem;
+  margin-bottom: 6rem;
 }
