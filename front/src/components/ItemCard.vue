@@ -31,18 +31,23 @@
 
     <p class="card__description">{{ description }}</p>
 
-    <!--    <footer class="card-footer">-->
-    <!--      <a :href="permalink" class="card-footer-item" target="_blank">Lire</a>-->
-    <!--      <a :href="`https://archive.is/${permalink}`" class="card-footer-item" target="_blank"-->
-    <!--        >archive.is</a-->
-    <!--      >-->
-    <!--      <button class="card-footer-item" @click="share">Partager</button>-->
-    <!--    </footer>-->
+    <footer class="card__footer">
+      <div class="card-footer__item">
+        <PhArchive />
+        <a :href="`https://archive.is/${permalink}`" class="card-footer-item" target="_blank"
+          >archive.is</a
+        >
+      </div>
+      <div class="card-footer__item"  @click="share(permalink, title, description)">
+        <PhShare />
+        <span>Partager</span>
+      </div>
+    </footer>
   </a>
 </template>
 
 <script setup lang="ts">
-import { PhClock, PhCoffeeBean } from '@phosphor-icons/vue'
+import { PhArchive, PhClock, PhCoffeeBean, PhShare } from '@phosphor-icons/vue'
 import frenchDate from '@/mixins/getFrenchDate.ts'
 import frenchTime from '@/mixins/getFrenchTime.ts'
 
@@ -73,11 +78,11 @@ defineProps({
   },
 })
 
-// async function share() {
-//   await navigator.share({
-//     url: props.permalink,
-//     title: props.title,
-//     text: props.content,
-//   })
-// }
+async function share(permalink: string, title: string, description: string): Promise<void> {
+  return await navigator.share({
+    url: permalink,
+    title: title,
+    text: description,
+  })
+}
 </script>

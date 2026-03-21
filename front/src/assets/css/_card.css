@@ -54,3 +54,27 @@
   font-size: 0.9rem;
   line-height: 1.15rem;
 }
+.card__footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.card-footer__item {
+  flex: 1;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--body-bg-color);
+  border-radius: 1.25rem;
+  padding: .5rem 0;
+
+  span, a {
+    color: var(--color-grey);
+    font-size: 0.8rem;
+  }
+
+  svg {
+    fill: var(--color-grey);
+  }
+}
