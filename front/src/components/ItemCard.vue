@@ -38,7 +38,7 @@
           >archive.is</a
         >
       </div>
-      <div class="card-footer__item"  @click="share(permalink, title, description)">
+      <div class="card-footer__item" @click="share">
         <PhShare />
         <span>Partager</span>
       </div>
@@ -51,7 +51,7 @@ import { PhArchive, PhClock, PhCoffeeBean, PhShare } from '@phosphor-icons/vue'
 import frenchDate from '@/mixins/getFrenchDate.ts'
 import frenchTime from '@/mixins/getFrenchTime.ts'
 
-defineProps({
+const props = defineProps({
   title: {
     type: String,
     required: true,
@@ -78,11 +78,14 @@ defineProps({
   },
 })
 
-async function share(permalink: string, title: string, description: string): Promise<void> {
-  return await navigator.share({
-    url: permalink,
-    title: title,
-    text: description,
-  })
+async function share(event: Event): Promise<void> {
+  event.preventDefault()
+  try {
+    await navigator.share({
+      url: props.permalink,
+      title: props.title,
+      text: props.description,
+    })
+  } catch {}
 }
 </script>
