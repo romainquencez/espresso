@@ -1,40 +1,40 @@
 <template>
   <a
     class="card"
-    :class="{ 'card--enclosure': enclosures.length > 0 }"
-    :href="permalink"
+    :class="{ 'card--enclosure': item.enclosures.length > 0 }"
+    :href="item.permalink"
     target="_blank"
   >
     <img
-      v-if="enclosures.length > 0"
+      v-if="item.enclosures.length > 0"
       class="card__image"
-      :src="enclosures[0].link"
-      :alt="enclosures[0].description"
-      :width="enclosures[0].width"
-      :height="enclosures[0].height"
+      :src="item.enclosures[0].link"
+      :alt="item.enclosures[0].description"
+      :width="item.enclosures[0].width || undefined"
+      :height="item.enclosures[0].height || undefined"
       loading="lazy"
     />
 
-    <h2 class="card__title">{{ title }}</h2>
+    <h2 class="card__title">{{ item.title }}</h2>
 
     <div class="card__metadatas">
       <div class="card__metadata">
         <PhCoffeeBean />
-        <span>{{ feedTitle }}</span>
+        <span>{{ item.feed_title }}</span>
       </div>
 
-      <div class="card__metadata" v-if="publishedDate">
+      <div class="card__metadata" v-if="item.published_date">
         <PhClock />
-        <span>{{ frenchDate(publishedDate) }} à {{ frenchTime(publishedDate) }}</span>
+        <span>{{ frenchDate(item.published_date) }} à {{ frenchTime(item.published_date) }}</span>
       </div>
     </div>
 
-    <p class="card__description">{{ description }}</p>
+    <p class="card__description">{{ item.description }}</p>
 
     <footer class="card__footer">
       <div class="card-footer__item">
         <PhArchive />
-        <a :href="`https://archive.is/${permalink}`" class="card-footer-item" target="_blank"
+        <a :href="`https://archive.is/${item.permalink}`" class="card-footer-item" target="_blank"
           >archive.is</a
         >
       </div>
@@ -50,31 +50,13 @@
 import { PhArchive, PhClock, PhCoffeeBean, PhShare } from '@phosphor-icons/vue'
 import frenchDate from '@/mixins/getFrenchDate.ts'
 import frenchTime from '@/mixins/getFrenchTime.ts'
+import type { PropType } from 'vue'
+import type { TimelineItem } from '@/interfaces/TimelineItem.ts'
 
 const props = defineProps({
-  title: {
-    type: String,
+  item: {
+    type: Object as PropType<TimelineItem>,
     required: true,
-  },
-  permalink: {
-    type: String,
-    required: true,
-  },
-  description: {
-    type: String,
-    default: '',
-  },
-  feedTitle: {
-    type: String,
-    required: true,
-  },
-  publishedDate: {
-    type: String,
-    default: '',
-  },
-  enclosures: {
-    type: Array,
-    default: () => [],
   },
 })
 
@@ -82,9 +64,9 @@ async function share(event: Event): Promise<void> {
   event.preventDefault()
   try {
     await navigator.share({
-      url: props.permalink,
-      title: props.title,
-      text: props.description,
+      url: props.item.permalink,
+      title: props.item.title,
+      text: props.item.description,
     })
   } catch {}
 }

@@ -7,12 +7,7 @@
       <ItemCard
         v-for="item in items"
         :key="item.id"
-        :feed-title="item.feed_title"
-        :permalink="item.permalink"
-        :title="item.title"
-        :description="item.description"
-        :enclosures="item.enclosures"
-        :published-date="item.published_date"
+        :item
       />
     </div>
   </div>
@@ -20,10 +15,11 @@
 
 <script setup lang="ts">
 import ItemCard from '@/components/ItemCard.vue'
-import { onMounted, ref } from 'vue'
+import { onMounted, type Ref, ref } from 'vue'
 import axios from '@/mixins/axios.ts'
+import type { TimelineItem } from '@/interfaces/TimelineItem.ts'
 
-const items = ref([])
+const items: Ref<TimelineItem[]> = ref([])
 const loading = ref(false)
 
 async function getTimeline() {
