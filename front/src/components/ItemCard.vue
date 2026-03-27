@@ -1,12 +1,12 @@
 <template>
   <a
     class="card"
-    :class="{ 'card--enclosure': item.enclosures.length > 0 }"
+    :class="{ 'card--enclosure': item.enclosures?.length > 0 }"
     :href="item.permalink"
     target="_blank"
   >
     <img
-      v-if="item.enclosures.length > 0"
+      v-if="item.enclosures?.length > 0"
       class="card__image"
       :src="item.enclosures[0].link"
       :alt="item.enclosures[0].description"

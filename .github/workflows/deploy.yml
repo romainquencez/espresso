@@ -1,12 +1,10 @@
 name: Déploiement
 on:
-  # Push events to matching v*, i.e. v1.0, v20.15.10
   push:
-    branches: [ "master" ]
+    branches: ["master"]
     tags:
       - 'v*'
 
-  # Build and deploy manually
   workflow_dispatch:
     inputs:
       reference:
@@ -15,77 +13,68 @@ on:
         required: true
         type: string
 
+env:
+  REGISTRY: ghcr.io
+  BACKEND_IMAGE: ghcr.io/${{ github.repository }}/backend
+  FRONTEND_IMAGE: ghcr.io/${{ github.repository }}/frontend
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
     steps:
-      # 1. Récupérer le code
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # 2. Build du front VueJS
-      - name: Setup Node
-        uses: actions/setup-node@v6
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
         with:
-          node-version: '24'
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install frontend dependencies
-        working-directory: ./front
-        run: npm ci
-
-      - name: Build VueJS
-        working-directory: ./front
-        run: npm run build-only
-        env:
-          VITE_TITLE: ${{ vars.VITE_TITLE }}
-          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
-          VITE_URL: ${{ vars.VITE_URL }}
-          VITE_THEME_COLOR_LIGHT: ${{ vars.VITE_THEME_COLOR_LIGHT }}
-          VITE_THEME_COLOR_DARK: ${{ vars.VITE_THEME_COLOR_DARK }}
-          VITE_VERSION: ${{ inputs.reference || github.ref_name }}
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
-
-      # 3. Installer les dépendances Composer (PHP)
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      # Build et push de l'image backend
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
         with:
-          php-version: '8.3'
+          context: backend-node
+          file: backend-node/Dockerfile.prod
+          push: true
+          tags: ${{ env.BACKEND_IMAGE }}:latest
 
-      - name: Install Composer dependencies
-        working-directory: ./back
-        run: composer i --no-dev --optimize-autoloader -q
-
-      # 4. Préparer le dossier à déployer
-      # Exemple : on veut envoyer le back + le dist du front dans ./www
-      - name: Prepare www directory
-        run: |
-          mkdir www
-          cp -r ./back/* ./www
-          cp -r ./front/dist/* ./www/html
-          cp -r ./sql/migrations ./www/sql
-
-      # 5. Déploiement via rsync + SSH
-      - name: Deploy via SSH (rsync)
-        uses: easingthemes/ssh-deploy@main
+      # Build et push de l'image frontend
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v6
         with:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
-          REMOTE_USER: ${{ secrets.REMOTE_USER }}
-          SOURCE: "www/"                       # ce qu’on envoie
-          TARGET: "/var/www"                    # répertoire distant
-          ARGS: "-rltgoDzvO --delete"           # options rsync
-          EXCLUDE: ".env, Dockerfile, composer.json, composer.lock"
+          context: front
+          file: front/Dockerfile.prod
+          push: true
+          tags: ${{ env.FRONTEND_IMAGE }}:latest
+          build-args: |
+            VITE_TITLE=${{ vars.VITE_TITLE }}
+            VITE_DESCRIPTION=${{ vars.VITE_DESCRIPTION }}
+            VITE_URL=${{ vars.VITE_URL }}
+            VITE_THEME_COLOR_LIGHT=${{ vars.VITE_THEME_COLOR_LIGHT }}
+            VITE_THEME_COLOR_DARK=${{ vars.VITE_THEME_COLOR_DARK }}
+            VITE_VERSION=${{ inputs.reference || github.ref_name }}
+            VITE_API_URL=${{ vars.VITE_API_URL }}
 
-      # 6. Migrations
-      - name: Migrate
+      # Déploiement sur le VPS
+      - name: Deploy on VPS
         uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.REMOTE_HOST }}
           username: ${{ secrets.REMOTE_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: flyway migrate
+          script: |
+            cd ${{ secrets.DEPLOY_PATH }}
+            docker compose -f compose.prod.yml pull
+            docker compose -f compose.prod.yml up -d
 
-      # 7. Création de la release sur GitHub
+      # Création de la release sur GitHub
       - name: Create GitHub release
         uses: ncipollo/release-action@v1
         with:

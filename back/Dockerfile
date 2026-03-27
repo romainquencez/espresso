@@ -1,22 +1,13 @@
-FROM php:8.3-fpm-alpine
+FROM node:24-alpine
 
-WORKDIR /var/www
+WORKDIR /opt/app
 
-# installation de Composer
-# https://getcomposer.org/doc/00-intro.md#docker-image
-COPY --from=composer/composer:latest-bin /composer /usr/bin/composer
+COPY package.json package-lock.json* ./
+
+RUN npm i
 
 COPY . .
 
-# installation des dépendances et Composer
-RUN apk update && \
-    apk add --no-cache libpq-dev && \
-    docker-php-ext-install pdo pgsql pdo_pgsql && \
-    composer install
-
-ENV PATH="${PATH}:/var/www/vendor/bin"
-
 EXPOSE 8000
 
-# commande du serveur dev
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "html"]
+CMD ["npm", "run", "dev"]

@@ -1,0 +1,43 @@
+import Fastify from "fastify";
+import fastifyEnv from "@fastify/env";
+import cors from "@fastify/cors";
+import type { EnvConfig } from "./config.js";
+import { envSchema } from "./config.js";
+import databasePlugin from "./plugins/database.js";
+import feedsRoutes from "./modules/feeds/routes.js";
+import timelineRoutes from "./modules/timeline/routes.js";
+import searchRoutes from "./modules/search/routes.js";
+
+declare module "fastify" {
+  interface FastifyInstance {
+    config: EnvConfig;
+  }
+}
+
+async function start() {
+  const fastify = Fastify({ logger: true });
+
+  await fastify.register(fastifyEnv, { schema: envSchema, dotenv: true });
+
+  const corsOrigin = fastify.config.CORS_ORIGIN;
+  await fastify.register(cors, {
+    origin: corsOrigin === "*" ? true : corsOrigin.split(","),
+    methods: fastify.config.CORS_METHODS.split(","),
+    allowedHeaders: fastify.config.CORS_ALLOWED_HEADERS.split(","),
+  });
+
+  await fastify.register(databasePlugin);
+
+  await fastify.register(
+    async (app) => {
+      await app.register(feedsRoutes);
+      await app.register(timelineRoutes);
+      await app.register(searchRoutes);
+    },
+    { prefix: "/api" },
+  );
+
+  await fastify.listen({ port: 8000, host: "0.0.0.0" });
+}
+
+start();

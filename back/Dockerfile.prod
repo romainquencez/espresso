@@ -1,0 +1,19 @@
+FROM node:24-alpine AS build
+
+WORKDIR /opt/app
+
+COPY . .
+
+RUN npm ci && \
+    npm run build
+
+# Multistage
+FROM node:24-alpine
+
+WORKDIR /opt/app
+
+COPY --from=build /opt/app/dist /opt/app
+
+EXPOSE 8000
+
+CMD ["node", "/opt/app/server.js"]
