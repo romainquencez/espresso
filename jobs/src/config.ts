@@ -1,0 +1,27 @@
+import { Type, Static } from "@sinclair/typebox";
+
+export const envSchema = {
+  type: "object" as const,
+  required: [
+    "POSTGRES_USER",
+    "POSTGRES_PASSWORD",
+    "POSTGRES_DB",
+    "POSTGRES_HOST",
+    "POSTGRES_PORT",
+  ],
+  properties: {
+    POSTGRES_USER: Type.String(),
+    POSTGRES_PASSWORD: Type.String(),
+    POSTGRES_DB: Type.String(),
+    POSTGRES_HOST: Type.String(),
+    POSTGRES_PORT: Type.Number({ default: 5432 }),
+  },
+};
+
+export type EnvConfig = {
+  POSTGRES_USER: string;
+  POSTGRES_PASSWORD: string;
+  POSTGRES_DB: string;
+  POSTGRES_HOST: string;
+  POSTGRES_PORT: number;
+};

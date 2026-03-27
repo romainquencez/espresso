@@ -1,16 +1,16 @@
 services:
-  # PHP
+  # Node.js / Fastify
   back:
-    build: back
-    environment:
-      docker: "true"
+    build: ./back
     env_file:
       - ./back/.env
     ports:
       - "8000:8000"
+    depends_on:
+      - postgres
     volumes:
-      - ./back:/var/www
-      - '/var/www/vendor'
+      - ./back:/opt/app
+      - /opt/app/node_modules
 
   # VueJS
   front:
@@ -26,7 +26,7 @@ services:
 
   # Postgres
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     ports:
       - "5432:5432"
     env_file: ./sql/.env

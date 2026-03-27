@@ -1,0 +1,25 @@
+FROM node:24-alpine AS build
+
+WORKDIR /opt/app
+
+COPY package.json package-lock.json* ./
+RUN npm ci
+
+COPY . .
+
+ARG VITE_TITLE
+ARG VITE_DESCRIPTION
+ARG VITE_URL
+ARG VITE_THEME_COLOR_LIGHT
+ARG VITE_THEME_COLOR_DARK
+ARG VITE_VERSION
+ARG VITE_API_URL
+
+RUN npm run build-only
+
+FROM nginx:alpine
+
+COPY --from=build /opt/app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
