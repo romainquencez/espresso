@@ -4,7 +4,9 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "refresh": "tsx src/jobs/refresh.ts"
+    "refresh": "tsx src/jobs/refresh.ts",
+    "migrate": "node-pg-migrate --migration-file-language sql --migrations-dir migrations up",
+    "migrate:create": "node-pg-migrate --migration-file-language sql --migrations-dir migrations create"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.0",
@@ -14,6 +16,7 @@
     "@sinclair/typebox": "^0.34.0",
     "fastify": "^5.0.0",
     "fastify-plugin": "^5.0.0",
+    "node-pg-migrate": "^8.0.4",
     "pg": "^8.13.0",
     "striptags": "^3.2.0"
   },
