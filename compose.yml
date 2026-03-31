@@ -34,15 +34,5 @@ services:
       - postgres:/var/lib/postgresql
       - ./sql/dumps:/mnt/dumps
 
-  # Flyway
-  flyway:
-    image: flyway/flyway:12-alpine
-    command: -connectRetries=60 migrate
-    env_file: ./sql/.env
-    depends_on:
-      - postgres
-    volumes:
-      - ./sql/migrations:/flyway/sql:ro
-
 volumes:
   postgres:
