@@ -57,7 +57,28 @@ INSERT INTO source(url, title, description) VALUES
      ' Actualités et Infos en France et dans le monde'
     );
 
--- INSERT INTO feed(url, source_id) VALUES
+INSERT INTO feed(title, url, source_id) VALUES
+(
+    'A la une',
+    'https://www.lemonde.fr/rss/une.xml',
+    (SELECT id FROM source WHERE url = 'https://www.lemonde.fr')
+),
+(
+    'En continu',
+    'https://www.lemonde.fr/rss/en_continu.xml',
+    (SELECT id FROM source WHERE url = 'https://www.lemonde.fr')
+),
+(
+    'Vidéos',
+    'https://www.lemonde.fr/videos/rss_full.xml',
+    (SELECT id FROM source WHERE url = 'https://www.lemonde.fr')
+),
+(
+    'Portfolios',
+    'https://www.lemonde.fr/photo/rss_full.xml',
+    (SELECT id FROM source WHERE url = 'https://www.lemonde.fr')
+);
+
 --     ('https://www.lemonde.fr/rss/une.xml'),
 --     ('https://www.lepoint.fr/arc/outboundfeeds/rss/category/monde/'),
 --     ('https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml'),
