@@ -18,6 +18,9 @@ export async function downloadAndProcessImage(
     const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
     if (!response.ok) return null;
 
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!contentType.startsWith("image/")) return null;
+
     const buffer = Buffer.from(await response.arrayBuffer());
 
     const filename = `${randomUUID()}.avif`;

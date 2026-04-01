@@ -1,7 +1,7 @@
 <template>
   <a
     class="card"
-    :class="{ 'card--enclosure': item.image }"
+    :class="{ 'card--image': item.image }"
     :href="item.permalink"
     target="_blank"
   >

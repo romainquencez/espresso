@@ -66,7 +66,7 @@ async function main(): Promise<void> {
               item.title ? striptags(item.title) : null,
               item.description ? striptags(item.description) : null,
               item.content ? striptags(item.content) : null,
-              item.id ?? null,
+              item.id ?? item.url ?? "",
               item.published,
               item.updated,
               imageSource,
