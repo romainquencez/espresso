@@ -2,9 +2,9 @@ FROM node:24-alpine
 
 WORKDIR /opt/app
 
-COPY . .
+COPY package*.json ./
 
-RUN npm ci --no-progress --quiet
+RUN npm i
 
 EXPOSE 8000
 
