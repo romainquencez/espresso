@@ -9,6 +9,9 @@ import feedsRoutes from "./modules/feeds/routes.js";
 import timelineRoutes from "./modules/timeline/routes.js";
 import searchRoutes from "./modules/search/routes.js";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 declare module "fastify" {
   interface FastifyInstance {
