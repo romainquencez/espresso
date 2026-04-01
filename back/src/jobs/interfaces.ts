@@ -1,8 +1,10 @@
 export interface FeedRow {
-    id: string;
-    url: string;
+  id: string;
+  url: string;
 }
 
-export interface ItemCreatedRow {
-    id: string;
+export interface ItemUpsertedRow {
+  id: string;
+  image: string | null;
+  image_source: string | null;
 }
