@@ -48,12 +48,12 @@ async function main(): Promise<void> {
         await client.query("BEGIN");
 
         for (const item of items) {
-          const imageSource = item.image?.url ?? null;
+          const imageSource = item.image?.url ?? item.media?.[0]?.url ?? null;
 
           const { rows } = await client.query<ItemUpsertedRow>(
             `INSERT INTO item(feed_id, permalink, title, description, content, guid, published_date, updated_date, image_source)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-             ON CONFLICT (guid) DO UPDATE SET
+             ON CONFLICT (feed_id, guid) DO UPDATE SET
                title = EXCLUDED.title,
                description = EXCLUDED.description,
                content = EXCLUDED.content,
