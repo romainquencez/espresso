@@ -41,6 +41,13 @@ async function start() {
     root: path.join(__dirname, 'html'),
   });
 
+  // thumbnails
+  await fastify.register(fastifyStatic, {
+    root: path.resolve('data/thumbnails'),
+    prefix: '/thumbnails/',
+    decorateReply: false,
+  });
+
   // routes
   await fastify.register(
     async (app) => {
