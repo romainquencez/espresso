@@ -1,11 +1,3 @@
-interface Enclosure {
-  width: number | null;
-  link: string | null;
-  height: number | null;
-  description: string | null;
-  credit: string | null;
-}
-
 export interface SearchItem {
   id: string;
   feed_id: string;
@@ -14,7 +6,7 @@ export interface SearchItem {
   title: string;
   description: string | null;
   published_date: Date | null;
-  enclosures: Enclosure[];
+  image: string | null;
   rank: number;
 }
 
