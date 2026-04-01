@@ -16,7 +16,7 @@
   padding: 1.25rem;
   max-width: 600px;
 
-  &:not(.card--enclosure) {
+  &:not(.card--image) {
     padding-top: 1rem;
   }
 }
