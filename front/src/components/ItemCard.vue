@@ -1,17 +1,17 @@
 <template>
   <a
     class="card"
-    :class="{ 'card--enclosure': item.enclosures?.length > 0 }"
+    :class="{ 'card--enclosure': item.image }"
     :href="item.permalink"
     target="_blank"
   >
     <img
-      v-if="item.enclosures?.length > 0"
+      v-if="item.image"
       class="card__image"
-      :src="item.enclosures[0].link"
-      :alt="item.enclosures[0].description"
-      :width="item.enclosures[0].width || undefined"
-      :height="item.enclosures[0].height || undefined"
+      :src="item.image"
+      :alt="item.title"
+      width="500"
+      height="375"
       loading="lazy"
     />
 
