@@ -21,7 +21,7 @@ ENV VITE_TITLE=$TITLE \
 
 COPY ./front .
 
-RUN npm ci && \
+RUN npm ci --no-progress --quiet && \
     npm run build-only
 
 # Stage back Fastify
@@ -31,7 +31,7 @@ WORKDIR /opt/app
 
 COPY ./back .
 
-RUN npm ci && \
+RUN npm ci --no-progress --quiet && \
     npm run build
 
 # Stage final
