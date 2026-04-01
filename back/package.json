@@ -5,6 +5,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "refresh": "tsx src/jobs/refresh.ts",
+    "cleanup": "tsx src/jobs/cleanup.ts",
     "migrate": "node-pg-migrate --migration-file-language sql --migrations-dir migrations up",
     "migrate:create": "node-pg-migrate --migration-file-language sql --migrations-dir migrations create"
   },
