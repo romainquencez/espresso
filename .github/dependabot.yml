@@ -1,15 +1,13 @@
 version: 2
 updates:
-- package-ecosystem: composer
+- package-ecosystem: npm
   directory: "/back"
   schedule:
-    interval: weekly
-  open-pull-requests-limit: 10
-  versioning-strategy: increase
+    interval: "weekly"
   groups:
-      composer:
-        patterns:
-          - "*"
+    npm:
+      patterns:
+        - "*"
 
 - package-ecosystem: npm
   directory: "/front"
