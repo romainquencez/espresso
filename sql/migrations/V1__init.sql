@@ -26,12 +26,18 @@ CREATE TABLE IF NOT EXISTS item (
     description TEXT,
     content TEXT,
     guid VARCHAR(250),
-    copyright VARCHAR(250),
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT 'now()',
     published_date TIMESTAMP WITH TIME ZONE,
     updated_date TIMESTAMP WITH TIME ZONE,
+    search_vector tsvector GENERATED ALWAYS AS (
+        setweight(to_tsvector('french', coalesce(title, '')), 'A') ||
+        setweight(to_tsvector('french', coalesce(description, '')), 'B') ||
+        setweight(to_tsvector('french', coalesce(content, '')), 'C')
+    ) STORED,
     FOREIGN KEY (feed_id) REFERENCES feed ("id") ON DELETE CASCADE
 );
+
+CREATE INDEX idx_item_search_vector ON item USING GIN (search_vector);
 
 CREATE TABLE IF NOT EXISTS enclosure (
     id UUID DEFAULT uuidv7() PRIMARY KEY,
@@ -43,27 +49,3 @@ CREATE TABLE IF NOT EXISTS enclosure (
     height SMALLINT,
     FOREIGN KEY (item_id) REFERENCES item ("id") ON DELETE CASCADE
 );
-
-INSERT INTO source(url, title, description) VALUES
-    (
-        'https://www.lemonde.fr',
-     'Le Monde',
-     ' Actualités et Infos en France et dans le monde'
-    );
-
-INSERT INTO feed(url, source_id) VALUES
---     ('https://www.lemonde.fr/rss/une.xml'),
---     ('https://www.lepoint.fr/arc/outboundfeeds/rss/category/monde/'),
---     ('https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml'),
---     ('https://www.frandroid.com/feed'),
---     ('https://www.clubic.com/feed/rss'),
---     ('https://www.lefigaro.fr/rss/figaro_actualites.xml'),
---     ('https://www.franceinfo.fr/titres.rss'),
---     ('https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml'),
---     ('https://www.lesoir.be/rss/2/cible_principale'),
---     ('https://feeds.feedburner.com/actu/dDcd'),
---     ('https://www.bfmtv.com/rss/news-24-7/'),
---     ('https://www.cnews.fr/rss.xml'),
---     ('https://www.france24.com/fr/rss'),
---     ('https://www.la-croix.com/feeds/rss/site.xml'),
---     ('https://www.blogdumoderateur.com/feed/');

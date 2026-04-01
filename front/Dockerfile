@@ -4,7 +4,7 @@ WORKDIR /opt/app
 
 COPY . .
 
-RUN npm i
+RUN npm ci --no-progress --quiet
 
 EXPOSE 5173
 

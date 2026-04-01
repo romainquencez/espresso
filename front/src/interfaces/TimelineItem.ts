@@ -7,7 +7,6 @@ export interface TimelineEnclosure {
 }
 
 export interface TimelineItem {
-  copyright: string
   description: string
   enclosures: TimelineEnclosure[]
   feed_id: string

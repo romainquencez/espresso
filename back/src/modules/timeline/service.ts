@@ -10,7 +10,6 @@ export async function getItemsTimeline(db: pg.Pool): Promise<TimelineItem[]> {
       i.permalink AS permalink,
       i.title,
       i.description,
-      i.copyright,
       i.published_date,
       i.updated_date,
       (

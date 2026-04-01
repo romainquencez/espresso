@@ -13,7 +13,6 @@ export default interface TimelineItem {
     permalink: string;
     title: string;
     description: string | null;
-    copyright: string | null;
     published_date: Date | null;
     updated_date: Date | null;
     enclosures: Enclosure[];
