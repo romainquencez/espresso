@@ -53,21 +53,10 @@ export async function searchItems(
       i.description,
       i.published_date,
       ts_rank(search_vector, query) AS rank,
-      (
-        SELECT COALESCE(json_agg(
-          json_build_object(
-            'width', e.width,
-            'link', e.link,
-            'height', e.height,
-            'description', e.description,
-            'credit', e.credit
-          )
-        ), '[]'::json)
-        FROM enclosure e
-        WHERE e.item_id = i.id
-        GROUP BY e.id, e.width
-        ORDER BY e.width DESC
-      ) AS enclosures
+      CASE WHEN i.image IS NOT NULL
+        THEN '/thumbnails/' || i.image
+        ELSE NULL
+      END AS image
     FROM item i
     JOIN feed f ON f.id = i.feed_id,
     query
