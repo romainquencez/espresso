@@ -2,11 +2,9 @@ FROM node:24-alpine
 
 WORKDIR /opt/app
 
-COPY package.json package-lock.json* ./
-
-RUN npm i
-
 COPY . .
+
+RUN npm ci --no-progress --quiet
 
 EXPOSE 8000
 

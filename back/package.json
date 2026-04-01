@@ -4,16 +4,18 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "refresh": "tsx ../jobs/src/refresh.ts"
+    "refresh": "tsx src/jobs/refresh.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.0",
     "@fastify/env": "^5.0.0",
+    "@fastify/static": "^9.0.0",
+    "@rowanmanning/feed-parser": "^2.1.3",
     "@sinclair/typebox": "^0.34.0",
     "fastify": "^5.0.0",
     "fastify-plugin": "^5.0.0",
     "pg": "^8.13.0",
-    "rss-parser": "^3.13.0"
+    "striptags": "^3.2.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

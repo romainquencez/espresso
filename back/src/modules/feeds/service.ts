@@ -5,7 +5,7 @@ export async function getFeeds(db: pg.Pool): Promise<Feed[]> {
   const { rows } = await db.query<Feed>(`
     SELECT
       f.id,
-      f.site_url,
+      f.url,
       f.title,
       f.description
     FROM feed f
