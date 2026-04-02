@@ -23,14 +23,15 @@ function decodeCursor(cursor: string): { rank: number; id: string } {
 
 export async function searchItems(
   db: pg.Pool,
+  apiUrl: string,
   query: string,
   cursor?: string,
 ): Promise<SearchResponse> {
   const cursorClause = cursor
-    ? `AND (ts_rank(search_vector, query) < $2 OR (ts_rank(search_vector, query) = $2 AND i.id > $3))`
+    ? `AND (ts_rank(search_vector, query) < $3 OR (ts_rank(search_vector, query) = $3 AND i.id > $4))`
     : "";
 
-  const params: unknown[] = [query];
+  const params: unknown[] = [apiUrl, query];
   if (cursor) {
     const decoded = decodeCursor(cursor);
     params.push(decoded.rank, decoded.id);
@@ -42,7 +43,7 @@ export async function searchItems(
   const { rows } = await db.query<SearchItem>(
     `
     WITH query AS (
-      SELECT websearch_to_tsquery('french', $1) AS query
+      SELECT websearch_to_tsquery('french', $2) AS query
     )
     SELECT
       i.id,
@@ -54,7 +55,7 @@ export async function searchItems(
       i.published_date,
       ts_rank(search_vector, query) AS rank,
       CASE WHEN i.image IS NOT NULL
-        THEN '/thumbnails/' || i.image
+        THEN $1 || '/thumbnails/' || i.image
         ELSE NULL
       END AS image
     FROM item i

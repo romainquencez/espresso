@@ -20,6 +20,7 @@ export const envSchema = {
     CORS_ALLOWED_HEADERS: Type.String({
       default: "X-Requested-With,Content-Type,Accept,Origin,Authorization",
     }),
+    API_URL: Type.String(),
   },
 };
 
@@ -32,4 +33,5 @@ export type EnvConfig = {
   CORS_ORIGIN: string;
   CORS_METHODS: string;
   CORS_ALLOWED_HEADERS: string;
+  API_URL: string;
 };

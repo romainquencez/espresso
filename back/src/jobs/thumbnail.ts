@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const THUMBNAILS_DIR = path.resolve("data/thumbnails");
+const THUMBNAILS_DIR = path.resolve("thumbnails");
 const WIDTH = 500;
 const HEIGHT = 375;
 
