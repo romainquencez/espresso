@@ -30,6 +30,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      # 2. Build du front VueJS
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Install frontend dependencies
+        working-directory: ./front
+        run: npm ci
+
+      - name: Build VueJS
+        working-directory: ./front
+        run: npm run build-only
+        env:
+          VITE_TITLE: ${{ vars.VITE_TITLE }}
+          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_URL: ${{ vars.VITE_URL }}
+          VITE_THEME_COLOR_LIGHT: ${{ vars.VITE_THEME_COLOR_LIGHT }}
+          VITE_THEME_COLOR_DARK: ${{ vars.VITE_THEME_COLOR_DARK }}
+          VITE_VERSION: ${{ inputs.reference || github.ref_name }}
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+
+      # 5. Déploiement via rsync + SSH
+      - name: Deploy via SSH (rsync)
+        uses: easingthemes/ssh-deploy@main
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          SOURCE: "./front/dist/*"                       # ce qu’on envoie
+          TARGET: "/var/www/html"                    # répertoire distant
+          ARGS: "-rltgoDzvO --delete"           # options rsync
+
       # 2. Connexion au dépôt Docker
       - name: Login to the Container registry
         uses: docker/login-action@v4
@@ -45,17 +78,20 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
-      # 4. Création et push de l'imge Docker
+      # 4. Création et push de l'image Docker
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
           build-args: |
-            TITLE=${{ vars.TITLE }}
-            DESCRIPTION=${{ vars.DESCRIPTION }}
-            URL=${{ vars.URL }}
-            THEME_COLOR_LIGHT=${{ vars.THEME_COLOR_LIGHT }}
-            THEME_COLOR_DARK=${{ vars.THEME_COLOR_DARK }}
-            VERSION=${{ inputs.reference || github.ref_name }}
+            POSTGRES_USER=${{ secrets.API_URL }}
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+            POSTGRES_DB=${{ secrets.POSTGRES_DB }}
+            POSTGRES_HOST=${{ secrets.POSTGRES_HOST }}
+            POSTGRES_PORT=${{ secrets.POSTGRES_PORT }}
+            POSTGRES_PORT=${{ secrets.POSTGRES_PORT }}
+            CORS_ORIGIN=${{ vars.CORS_ORIGIN }}
+            CORS_METHODS=${{ vars.CORS_METHODS }}
+            CORS_ALLOWED_HEADERS=${{ vars.CORS_ALLOWED_HEADERS }}
             API_URL=${{ vars.API_URL }}
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ inputs.environment || 'test' }}
