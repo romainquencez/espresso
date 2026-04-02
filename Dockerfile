@@ -37,7 +37,7 @@ WORKDIR /opt/app
 COPY --from=back /opt/app/dist ./dist
 COPY --from=back /opt/app/node_modules ./node_modules
 COPY ./back/package.json .
-COPY ./back/migrations .
+COPY ./back/migrations ./migrations
 
 EXPOSE 8000
 
