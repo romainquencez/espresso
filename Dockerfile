@@ -13,6 +13,7 @@ FROM node:24-alpine
 WORKDIR /opt/app
 
 COPY --from=back /opt/app/dist ./dist
+COPY --from=back /opt/app/package.json .
 COPY --from=back /opt/app/node_modules ./node_modules
 
 EXPOSE 8000
