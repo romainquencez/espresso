@@ -88,7 +88,6 @@ jobs:
             POSTGRES_DB=${{ secrets.POSTGRES_DB }}
             POSTGRES_HOST=${{ secrets.POSTGRES_HOST }}
             POSTGRES_PORT=${{ secrets.POSTGRES_PORT }}
-            POSTGRES_PORT=${{ secrets.POSTGRES_PORT }}
             DATABASE_URL=${{ secrets.DATABASE_URL }}
             CORS_ORIGIN=${{ vars.CORS_ORIGIN }}
             CORS_METHODS=${{ vars.CORS_METHODS }}
