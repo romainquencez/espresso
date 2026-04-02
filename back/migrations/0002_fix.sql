@@ -1,0 +1,1 @@
+UPDATE feed SET url = 'https://www.lemonde.fr/rss/une.xml' WHERE url = 'https://www.lemonde.fr/rss/unehttp://localhost:8000.xml';
