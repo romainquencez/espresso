@@ -1,6 +1,5 @@
 import Fastify from "fastify";
 import fastifyEnv from "@fastify/env";
-import fastifyStatic from "@fastify/static";
 import cors from "@fastify/cors";
 import type { EnvConfig } from "./config.js";
 import { envSchema } from "./config.js";
@@ -8,10 +7,6 @@ import databasePlugin from "./plugins/database.js";
 import feedsRoutes from "./modules/feeds/routes.js";
 import timelineRoutes from "./modules/timeline/routes.js";
 import searchRoutes from "./modules/search/routes.js";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -35,18 +30,6 @@ async function start() {
 
   // base de données
   await fastify.register(databasePlugin);
-
-  // thumbnails
-  await fastify.register(fastifyStatic, {
-    root: path.resolve('thumbnails'),
-    prefix: '/thumbnails/',
-    decorateReply: false,
-  });
-
-  // fichiers statiques
-  await fastify.register(fastifyStatic, {
-    root: path.join(__dirname, 'html'),
-  });
 
   // routes
   await fastify.register(
