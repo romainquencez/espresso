@@ -94,7 +94,7 @@ jobs:
             CORS_ALLOWED_HEADERS=${{ vars.CORS_ALLOWED_HEADERS }}
             API_URL=${{ vars.API_URL }}
           push: true
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ inputs.environment || 'test' }}
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           labels: ${{ steps.meta.outputs.labels }}
 
       # 5. Déploiement sur le serveur
@@ -108,6 +108,7 @@ jobs:
             cd espresso-vps
             docker compose pull
             docker compose up -d
+            docker compose run --rm app npm run migrate
 
       # 6. Création de la release sur GitHub
       - name: Create GitHub release
