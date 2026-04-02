@@ -35,8 +35,9 @@ ENV POSTGRES_USER=$POSTGRES_USER \
 WORKDIR /opt/app
 
 COPY --from=back /opt/app/dist ./dist
-COPY --from=back /opt/app/package.json .
 COPY --from=back /opt/app/node_modules ./node_modules
+COPY ./back/package.json .
+COPY ./back/migrations .
 
 EXPOSE 8000
 
