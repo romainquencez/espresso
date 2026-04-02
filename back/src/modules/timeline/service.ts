@@ -1,7 +1,7 @@
 import type pg from "pg";
 import type TimelineItem from "./interfaces.js";
 
-export async function getItemsTimeline(db: pg.Pool): Promise<TimelineItem[]> {
+export async function getItemsTimeline(db: pg.Pool, apiUrl: string): Promise<TimelineItem[]> {
   const { rows } = await db.query<TimelineItem>(`
     SELECT
       i.id,
@@ -13,14 +13,14 @@ export async function getItemsTimeline(db: pg.Pool): Promise<TimelineItem[]> {
       i.published_date,
       i.updated_date,
       CASE WHEN i.image IS NOT NULL
-        THEN '/thumbnails/' || i.image
+        THEN $1 || '/thumbnails/' || i.image
         ELSE NULL
       END AS image
     FROM item i
     JOIN feed f ON f.id = i.feed_id
     ORDER BY published_date DESC
     LIMIT 50
-  `);
+  `, [apiUrl]);
 
   return rows;
 }

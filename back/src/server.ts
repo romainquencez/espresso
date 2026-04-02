@@ -36,16 +36,16 @@ async function start() {
   // base de données
   await fastify.register(databasePlugin);
 
+  // thumbnails
+  await fastify.register(fastifyStatic, {
+    root: path.resolve('thumbnails'),
+    prefix: '/thumbnails/',
+    decorateReply: false,
+  });
+
   // fichiers statiques
   await fastify.register(fastifyStatic, {
     root: path.join(__dirname, 'html'),
-  });
-
-  // thumbnails
-  await fastify.register(fastifyStatic, {
-    root: path.resolve('data/thumbnails'),
-    prefix: '/thumbnails/',
-    decorateReply: false,
   });
 
   // routes

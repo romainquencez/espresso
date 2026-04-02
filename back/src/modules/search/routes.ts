@@ -20,7 +20,7 @@ export default async function searchRoutes(fastify: FastifyInstance) {
         q: string;
         cursor?: string;
       };
-      return searchItems(fastify.db, q, cursor);
+      return searchItems(fastify.db, fastify.config.API_URL, q, cursor);
     },
   );
 }

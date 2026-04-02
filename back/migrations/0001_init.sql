@@ -22,10 +22,13 @@ CREATE TABLE IF NOT EXISTS item (
     id UUID DEFAULT uuidv7() PRIMARY KEY,
     feed_id UUID NOT NULL,
     permalink VARCHAR(2000) NOT NULL,
-    title VARCHAR(250) NOT NULL,
+    title TEXT NOT NULL,
     description TEXT,
     content TEXT,
-    guid VARCHAR(250),
+    guid TEXT,
+    copyright TEXT,
+    image TEXT,
+    image_source TEXT,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT 'now()',
     published_date TIMESTAMP WITH TIME ZONE,
     updated_date TIMESTAMP WITH TIME ZONE,
@@ -34,21 +37,11 @@ CREATE TABLE IF NOT EXISTS item (
         setweight(to_tsvector('french', coalesce(description, '')), 'B') ||
         setweight(to_tsvector('french', coalesce(content, '')), 'C')
     ) STORED,
-    FOREIGN KEY (feed_id) REFERENCES feed ("id") ON DELETE CASCADE
+    FOREIGN KEY (feed_id) REFERENCES feed ("id") ON DELETE CASCADE,
+    CONSTRAINT item_feed_guid_unique UNIQUE (feed_id, guid)
 );
 
 CREATE INDEX idx_item_search_vector ON item USING GIN (search_vector);
-
-CREATE TABLE IF NOT EXISTS enclosure (
-    id UUID DEFAULT uuidv7() PRIMARY KEY,
-    item_id UUID NOT NULL,
-    description TEXT,
-    credit VARCHAR(250),
-    link VARCHAR(2000),
-    width SMALLINT,
-    height SMALLINT,
-    FOREIGN KEY (item_id) REFERENCES item ("id") ON DELETE CASCADE
-);
 
 INSERT INTO source(url, title, description) VALUES
     (
@@ -60,7 +53,7 @@ INSERT INTO source(url, title, description) VALUES
 INSERT INTO feed(title, url, source_id) VALUES
 (
     'A la une',
-    'https://www.lemonde.fr/rss/une.xml',
+    'https://www.lemonde.fr/rss/unehttp://localhost:8000.xml',
     (SELECT id FROM source WHERE url = 'https://www.lemonde.fr')
 ),
 (
@@ -78,19 +71,3 @@ INSERT INTO feed(title, url, source_id) VALUES
     'https://www.lemonde.fr/photo/rss_full.xml',
     (SELECT id FROM source WHERE url = 'https://www.lemonde.fr')
 );
-
---     ('https://www.lemonde.fr/rss/une.xml'),
---     ('https://www.lepoint.fr/arc/outboundfeeds/rss/category/monde/'),
---     ('https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml'),
---     ('https://www.frandroid.com/feed'),
---     ('https://www.clubic.com/feed/rss'),
---     ('https://www.lefigaro.fr/rss/figaro_actualites.xml'),
---     ('https://www.franceinfo.fr/titres.rss'),
---     ('https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml'),
---     ('https://www.lesoir.be/rss/2/cible_principale'),
---     ('https://feeds.feedburner.com/actu/dDcd'),
---     ('https://www.bfmtv.com/rss/news-24-7/'),
---     ('https://www.cnews.fr/rss.xml'),
---     ('https://www.france24.com/fr/rss'),
---     ('https://www.la-croix.com/feeds/rss/site.xml'),
---     ('https://www.blogdumoderateur.com/feed/');

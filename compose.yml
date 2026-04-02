@@ -11,7 +11,7 @@ services:
     volumes:
       - ./back:/opt/app
       - /opt/app/node_modules
-      - thumbnails:/opt/app/data/thumbnails
+      - ./back/thumbnails:/opt/app/thumbnails
 
   # VueJS
   front:
@@ -37,4 +37,3 @@ services:
 
 volumes:
   postgres:
-  thumbnails:
