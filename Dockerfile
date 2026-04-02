@@ -1,13 +1,3 @@
-FROM node:24-alpine AS back
-
-WORKDIR /opt/app
-
-COPY ./back .
-
-RUN npm ci --no-progress --quiet && \
-    npm run build
-
-# Stage final
 FROM node:24-alpine
 
 ARG POSTGRES_USER
@@ -34,10 +24,10 @@ ENV POSTGRES_USER=$POSTGRES_USER \
 
 WORKDIR /opt/app
 
-COPY --from=back /opt/app/dist ./dist
-COPY --from=back /opt/app/node_modules ./node_modules
-COPY ./back/package.json .
-COPY ./back/migrations ./migrations
+COPY ./back .
+
+RUN npm ci --no-progress --quiet && \
+    npm run build
 
 EXPOSE 8000
 
