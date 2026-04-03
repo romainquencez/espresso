@@ -17,10 +17,10 @@
       <span>Flux</span>
     </router-link>
 
-    <div class="navbar__item">
+    <router-link :to="{ name: 'recherche' }" class="navbar__item">
       <PhMagnifyingGlass />
       <span>Recherche</span>
-    </div>
+    </router-link>
 
     <router-link :to="{ name: 'annuaire' }" class="navbar__item">
       <PhPackage />
