@@ -1,7 +1,7 @@
 import type pg from "pg";
 import type { SearchItem, SearchResponse } from "./interfaces.js";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 function encodeCursor(rank: number, id: string): string {
   return Buffer.from(JSON.stringify([rank, id])).toString("base64url");
