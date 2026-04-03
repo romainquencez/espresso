@@ -1,11 +1,16 @@
 <template>
   <section class="section section--source">
     <template v-if="source">
-      <div class="source-info">
-        <h2 class="h2">{{ source.title }}</h2>
-        <p v-if="source.description" class="source-info__description">{{ source.description }}</p>
-        <a v-if="source.url" :href="source.url" target="_blank" rel="noopener" class="source-info__url">
-          {{ source.url }}
+      <div class="list source-info">
+        <div class="list__item source-info__header">
+          <h2 class="source-info__title">{{ source.title }}</h2>
+        </div>
+        <div v-if="source.description" class="list__item">
+          <p class="source-info__description">{{ source.description }}</p>
+        </div>
+        <a v-if="source.url" :href="source.url" target="_blank" rel="noopener" class="list__item source-info__link">
+          <PhLink class="source-info__link-icon" />
+          <span>{{ source.url }}</span>
         </a>
       </div>
 
@@ -24,7 +29,7 @@
 import { onMounted, type Ref, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from '@/mixins/axios.ts'
-import { PhCaretRight } from '@phosphor-icons/vue'
+import { PhCaretRight, PhLink } from '@phosphor-icons/vue'
 import type { SourceDetail } from '@/interfaces/Source.ts'
 
 const route = useRoute()
@@ -47,15 +52,20 @@ onMounted(async () => {
 .source-info {
   margin-bottom: 1.5rem;
 }
+.source-info__title {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
 .source-info__description {
-  margin-top: 0.5rem;
   color: var(--text-secondary-color);
 }
-.source-info__url {
-  display: inline-block;
-  margin-top: 0.5rem;
+.source-info__link {
   color: var(--link-color);
+  text-decoration: none;
   word-break: break-all;
+}
+.source-info__link-icon {
+  flex-shrink: 0;
 }
 .h3 {
   font-size: 1.125rem;
