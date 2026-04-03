@@ -4,8 +4,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
 const THUMBNAILS_DIR = path.resolve("/opt/thumbnails");
-const WIDTH = 860;
-const HEIGHT = 484;
+const WIDTH = 1284;
 
 export async function ensureThumbnailsDir(): Promise<void> {
   await mkdir(THUMBNAILS_DIR, { recursive: true });
@@ -27,7 +26,7 @@ export async function downloadAndProcessImage(
     const outputPath = path.join(THUMBNAILS_DIR, filename);
 
     await sharp(buffer)
-      .resize(WIDTH, HEIGHT, { fit: "cover", position: "attention" })
+      .resize({ width: WIDTH })
       .avif()
       .toFile(outputPath);
 
