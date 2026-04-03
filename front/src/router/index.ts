@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import FeedsPage from '@/pages/FeedsPage.vue'
+import SourcePage from '@/pages/SourcePage.vue'
 import SearchPage from '@/pages/SearchPage.vue'
 
 const router = createRouter({
@@ -40,6 +41,16 @@ const router = createRouter({
             title: 'Annuaire',
           },
           component: FeedsPage,
+        },
+        // détail source
+        {
+          path: 'annuaire/:id',
+          name: 'source',
+          meta: {
+            requiresAuth: true,
+            title: 'Source',
+          },
+          component: SourcePage,
         },
       ],
     },

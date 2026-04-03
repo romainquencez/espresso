@@ -2,31 +2,37 @@
   <section class="section section--annuaire">
     <h2 class="h2">Annuaire</h2>
     <div class="list">
-      <div v-for="feed in feeds" :key="feed.id" class="list__item">
-        <div class="item__title">{{ feed.title }}</div>
+      <RouterLink
+        v-for="source in sources"
+        :key="source.id"
+        :to="{ name: 'source', params: { id: source.id } }"
+        class="list__item"
+      >
+        <div class="item__title">{{ source.title }}</div>
         <PhCaretRight class="item__caret" />
-      </div>
+      </RouterLink>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { onMounted, type Ref, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import axios from '@/mixins/axios.ts'
 import { PhCaretRight } from '@phosphor-icons/vue'
-import type { Feed } from '@/interfaces/Feed.ts'
+import type { Source } from '@/interfaces/Source.ts'
 
-const feeds: Ref<Feed[]> = ref([])
+const sources: Ref<Source[]> = ref([])
 const loading = ref(false)
 
-async function getFeeds() {
+async function getSources() {
   loading.value = true
-  const response = await axios.get('feeds')
-  feeds.value.push(...(response.data || []))
+  const response = await axios.get('sources')
+  sources.value.push(...(response.data || []))
   loading.value = false
 }
 
 onMounted(async () => {
-  await getFeeds()
+  await getSources()
 })
 </script>
