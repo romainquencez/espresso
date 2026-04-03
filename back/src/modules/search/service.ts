@@ -28,7 +28,7 @@ export async function searchItems(
   cursor?: string,
 ): Promise<SearchResponse> {
   const cursorClause = cursor
-    ? `AND (ts_rank(search_vector, query) < $3 OR (ts_rank(search_vector, query) = $3 AND i.id > $4))`
+    ? `AND (rank < $3 OR (rank = $3 AND id > $4))`
     : "";
 
   const params: unknown[] = [apiUrl, query];
@@ -45,24 +45,29 @@ export async function searchItems(
     WITH query AS (
       SELECT websearch_to_tsquery('french', $2) AS query
     )
-    SELECT
-      i.id,
-      f.id AS feed_id,
-      f.title AS feed_title,
-      i.permalink,
-      i.title,
-      i.description,
-      i.published_date,
-      ts_rank(search_vector, query) AS rank,
-      CASE WHEN i.image IS NOT NULL
-        THEN $1 || '/thumbnails/' || i.image
-        ELSE NULL
-      END AS image
-    FROM item i
-    JOIN feed f ON f.id = i.feed_id,
-    query
-    WHERE search_vector @@ query ${cursorClause}
-    ORDER BY rank DESC, i.id ASC
+    SELECT *
+    FROM (
+      SELECT DISTINCT ON (i.permalink)
+        i.id,
+        f.id AS feed_id,
+        f.title AS feed_title,
+        i.permalink,
+        i.title,
+        i.description,
+        i.published_date,
+        ts_rank(search_vector, query) AS rank,
+        CASE WHEN i.image IS NOT NULL
+          THEN $1 || '/thumbnails/' || i.image
+          ELSE NULL
+        END AS image
+      FROM item i
+      JOIN feed f ON f.id = i.feed_id,
+      query
+      WHERE search_vector @@ query
+      ORDER BY i.permalink, rank DESC
+    ) AS deduplicated
+    WHERE true ${cursorClause}
+    ORDER BY rank DESC, id ASC
     LIMIT ${sizeParam}
     `,
     params,
