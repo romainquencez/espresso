@@ -15,7 +15,8 @@
       loading="lazy"
     />
 
-    <h2 class="card__title">{{ item.title }}</h2>
+    <h2 v-if="highlight" class="card__title" v-html="highlightText(item.title)"></h2>
+    <h2 v-else class="card__title">{{ item.title }}</h2>
 
     <div class="card__metadatas">
       <div class="card__metadata">
@@ -29,7 +30,8 @@
       </div>
     </div>
 
-    <p class="card__description">{{ item.description }}</p>
+    <p v-if="highlight" class="card__description" v-html="highlightText(item.description ?? '')"></p>
+    <p v-else class="card__description">{{ item.description }}</p>
 
     <footer class="card__footer">
       <div class="card-footer__item">
@@ -58,7 +60,30 @@ const props = defineProps({
     type: Object as PropType<TimelineItem>,
     required: true,
   },
+  highlight: {
+    type: String,
+    default: '',
+  },
 })
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function highlightText(text: string): string {
+  if (!props.highlight || !text) return escapeHtml(text)
+  const escaped = escapeHtml(text)
+  const words = props.highlight.trim().split(/\s+/).filter(w => w.length >= 2).map(w =>
+    w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  )
+  if (words.length === 0) return escaped
+  const regex = new RegExp(`(${words.join('|')})`, 'gi')
+  return escaped.replace(regex, '<mark>$1</mark>')
+}
 
 async function share(event: Event): Promise<void> {
   event.preventDefault()
