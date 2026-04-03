@@ -27,22 +27,16 @@
         :highlight="query"
       />
 
-      <button
-        v-if="nextCursor"
-        class="button"
-        type="button"
-        :disabled="loading"
-        @click="search(nextCursor)"
-      >
-        <span>Plus de résultats</span>
-      </button>
+      <div v-if="nextCursor" ref="sentinel" class="sentinel">
+        <span v-if="loading" class="search-hint">Chargement…</span>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import ItemCard from '@/components/ItemCard.vue'
-import { ref, watch, type Ref } from 'vue'
+import { ref, watch, nextTick, onUnmounted, type Ref } from 'vue'
 import axios from '@/mixins/axios.ts'
 import type { TimelineItem } from '@/interfaces/TimelineItem.ts'
 import { PhMagnifyingGlass } from '@phosphor-icons/vue'
@@ -52,8 +46,22 @@ const items: Ref<TimelineItem[]> = ref([])
 const loading = ref(false)
 const searched = ref(false)
 const nextCursor: Ref<string | null> = ref(null)
+const sentinel: Ref<HTMLElement | null> = ref(null)
 
 let debounceTimer: ReturnType<typeof setTimeout>
+
+const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && nextCursor.value && !loading.value) {
+    search(nextCursor.value)
+  }
+})
+
+watch(sentinel, (el, oldEl) => {
+  if (oldEl) observer.unobserve(oldEl)
+  if (el) observer.observe(el)
+})
+
+onUnmounted(() => observer.disconnect())
 
 watch(query, (value) => {
   clearTimeout(debounceTimer)
@@ -79,6 +87,7 @@ async function search(cursor?: string | null) {
   nextCursor.value = response.data.next_cursor
   searched.value = true
   loading.value = false
+  await nextTick()
 }
 </script>
 
@@ -116,5 +125,9 @@ async function search(cursor?: string | null) {
   text-align: center;
   opacity: 0.5;
   font-size: 0.875rem;
+}
+
+.sentinel {
+  min-height: 1px;
 }
 </style>
