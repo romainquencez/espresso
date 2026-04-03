@@ -3,6 +3,7 @@ import MainLayout from '@/layouts/MainLayout.vue'
 import HomePage from '@/pages/HomePage.vue'
 import FeedsPage from '@/pages/FeedsPage.vue'
 import SourcePage from '@/pages/SourcePage.vue'
+import FeedPage from '@/pages/FeedPage.vue'
 import SearchPage from '@/pages/SearchPage.vue'
 
 const router = createRouter({
@@ -51,6 +52,16 @@ const router = createRouter({
             title: 'Source',
           },
           component: SourcePage,
+        },
+        // détail feed
+        {
+          path: 'annuaire/:id/feed/:feedId',
+          name: 'feed',
+          meta: {
+            requiresAuth: true,
+            title: 'Flux',
+          },
+          component: FeedPage,
         },
       ],
     },

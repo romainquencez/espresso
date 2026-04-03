@@ -16,10 +16,15 @@
 
       <h3 class="h3">Flux</h3>
       <div class="list">
-        <div v-for="feed in source.feeds" :key="feed.id" class="list__item">
+        <RouterLink
+          v-for="feed in source.feeds"
+          :key="feed.id"
+          :to="{ name: 'feed', params: { id: source.id, feedId: feed.id } }"
+          class="list__item"
+        >
           <div class="item__title">{{ feed.title }}</div>
           <PhCaretRight class="item__caret" />
-        </div>
+        </RouterLink>
       </div>
     </template>
   </section>
