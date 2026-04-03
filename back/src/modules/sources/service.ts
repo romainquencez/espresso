@@ -36,7 +36,7 @@ export async function getSourceById(
 
   if (sourceRows.length === 0) return null;
 
-  const source = sourceRows[0];
+  const source = sourceRows[0]!;
 
   const { rows: feedRows } = await db.query<{
     id: string;
