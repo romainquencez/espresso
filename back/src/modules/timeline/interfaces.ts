@@ -9,3 +9,8 @@ export default interface TimelineItem {
   updated_date: Date | null;
   image: string | null;
 }
+
+export interface TimelineResponse {
+  items: TimelineItem[];
+  next_cursor: string | null;
+}
