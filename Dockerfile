@@ -31,4 +31,4 @@ RUN npm ci --no-progress --quiet && \
 
 EXPOSE 8000
 
-CMD ["node", "dist/server.js"]
+CMD ["NODE_ENV=production", "node", "dist/server.js"]
