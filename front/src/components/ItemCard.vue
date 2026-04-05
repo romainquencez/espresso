@@ -1,10 +1,5 @@
 <template>
-  <a
-    class="card"
-    :class="{ 'card--image': item.image }"
-    :href="item.permalink"
-    target="_blank"
-  >
+  <a class="card" :class="{ 'card--image': item.image }" :href="item.permalink" target="_blank">
     <img
       v-if="item.image"
       class="card__image"
@@ -30,7 +25,11 @@
       </div>
     </div>
 
-    <p v-if="highlight" class="card__description" v-html="highlightText(item.description ?? '')"></p>
+    <p
+      v-if="highlight"
+      class="card__description"
+      v-html="highlightText(item.description ?? '')"
+    ></p>
     <p v-else class="card__description">{{ item.description }}</p>
 
     <footer class="card__footer">
@@ -77,9 +76,11 @@ function escapeHtml(text: string): string {
 function highlightText(text: string): string {
   if (!props.highlight || !text) return escapeHtml(text)
   const escaped = escapeHtml(text)
-  const words = props.highlight.trim().split(/\s+/).filter(w => w.length >= 2).map(w =>
-    w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  )
+  const words = props.highlight
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length >= 2)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
   if (words.length === 0) return escaped
   const regex = new RegExp(`(${words.join('|')})`, 'gi')
   return escaped.replace(regex, '<mark>$1</mark>')
