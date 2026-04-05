@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const THUMBNAILS_DIR = path.resolve("/opt/thumbnails");
+const THUMBNAILS_DIR = path.resolve("/opt/app/thumbnails");
 const WIDTH = 1284;
 
 export async function ensureThumbnailsDir(): Promise<void> {
