@@ -20,8 +20,7 @@ ENV POSTGRES_USER=$POSTGRES_USER \
     CORS_ORIGIN=$CORS_ORIGIN \
     CORS_METHODS=$CORS_METHODS \
     CORS_ALLOWED_HEADERS=$CORS_ALLOWED_HEADERS \
-    API_URL=$API_URL \
-    NODE_ENV='production'
+    API_URL=$API_URL
 
 WORKDIR /opt/app
 
@@ -31,5 +30,7 @@ RUN npm ci --no-progress --quiet && \
     npm run build
 
 EXPOSE 8000
+
+ENV NODE_ENV=production
 
 CMD ["node", "dist/server.js"]
