@@ -3,6 +3,7 @@ import { Type } from "@sinclair/typebox";
 export const envSchema = {
   type: "object" as const,
   required: [
+    "NODE_ENV",
     "POSTGRES_USER",
     "POSTGRES_PASSWORD",
     "POSTGRES_DB",
@@ -10,6 +11,7 @@ export const envSchema = {
     "POSTGRES_PORT",
   ],
   properties: {
+    NODE_ENV: Type.String(),
     POSTGRES_USER: Type.String(),
     POSTGRES_PASSWORD: Type.String(),
     POSTGRES_DB: Type.String(),
@@ -25,6 +27,7 @@ export const envSchema = {
 };
 
 export type EnvConfig = {
+  NODE_ENV: string;
   POSTGRES_USER: string;
   POSTGRES_PASSWORD: string;
   POSTGRES_DB: string;

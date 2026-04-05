@@ -1,7 +1,7 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "NODE_ENV=development tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "refresh": "tsx src/jobs/refresh.ts",
