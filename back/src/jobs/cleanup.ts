@@ -2,7 +2,7 @@ import { Pool } from "pg";
 import { readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 
-const THUMBNAILS_DIR = path.resolve("thumbnails");
+const THUMBNAILS_DIR = path.resolve("/opt/app/thumbnails");
 
 async function main(): Promise<void> {
   const pool = new Pool({
