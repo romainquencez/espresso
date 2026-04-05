@@ -6,7 +6,7 @@
     "start": "node dist/server.js",
     "refresh": "tsx src/jobs/refresh.ts",
     "cleanup": "tsx src/jobs/cleanup.ts",
-    "migrate": "node-pg-migrate --migration-file-language sql --migrations-dir migrations up",
+    "migrate": "node-pg-migrate --migration-file-language sql --migrations-dir migrations --no-verbose --create-migrations-schema up",
     "migrate:create": "node-pg-migrate --migration-file-language sql --migrations-dir migrations create"
   },
   "dependencies": {
