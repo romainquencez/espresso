@@ -4,6 +4,7 @@ import cors from "@fastify/cors";
 import type { EnvConfig } from "./config.js";
 import { envSchema } from "./config.js";
 import databasePlugin from "./plugins/database.js";
+import devPlugin from "./plugins/dev.js";
 import feedsRoutes from "./modules/feeds/routes.js";
 import sourcesRoutes from "./modules/sources/routes.js";
 import timelineRoutes from "./modules/timeline/routes.js";
@@ -31,6 +32,9 @@ async function start() {
 
   // base de données
   await fastify.register(databasePlugin);
+
+  // dev
+  if (process.env.NODE_ENV === "development") await fastify.register(devPlugin);
 
   // routes
   await fastify.register(
