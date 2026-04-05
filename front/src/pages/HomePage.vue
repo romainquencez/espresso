@@ -2,13 +2,10 @@
   <div class="section">
     <div class="cards">
       <button class="button" type="button" :disabled="loading" @click="refresh">
+        <PhArrowClockwise class="button__icon" />
         <span>Rafraîchir</span>
       </button>
-      <ItemCard
-        v-for="item in items"
-        :key="item.id"
-        :item
-      />
+      <ItemCard v-for="item in items" :key="item.id" :item />
       <div v-if="nextCursor" ref="sentinel" class="sentinel">
         <span v-if="loading" class="loading-hint">Chargement…</span>
       </div>
@@ -21,6 +18,7 @@ import ItemCard from '@/components/ItemCard.vue'
 import { onMounted, onUnmounted, watch, nextTick, type Ref, ref } from 'vue'
 import axios from '@/mixins/axios.ts'
 import type { TimelineItem } from '@/interfaces/TimelineItem.ts'
+import { PhArrowClockwise } from '@phosphor-icons/vue'
 
 const items: Ref<TimelineItem[]> = ref([])
 const loading = ref(false)

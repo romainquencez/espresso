@@ -1,19 +1,21 @@
 <template>
   <section class="section">
     <template v-if="feed">
-      <RouterLink :to="{ name: 'source', params: { id: feed.source_id } }" class="back-link">
-        <PhCaretLeft class="back-link__icon" />
-        <span>Retour</span>
+      <RouterLink
+        :to="{ name: 'source', params: { id: feed.source_id } }"
+        custom
+        v-slot="{ navigate }"
+      >
+        <button class="button" @click="navigate">
+          <PhCaretLeft class="button__icon" />
+          <span>Retour</span>
+        </button>
       </RouterLink>
 
       <h2 class="feed-title">{{ feed.feed_title }}</h2>
 
       <div class="cards">
-        <ItemCard
-          v-for="item in feed.items"
-          :key="item.id"
-          :item
-        />
+        <ItemCard v-for="item in feed.items" :key="item.id" :item />
       </div>
     </template>
   </section>
@@ -41,20 +43,3 @@ onMounted(async () => {
   feed.value = response.data
 })
 </script>
-
-<style scoped>
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--link-color);
-  text-decoration: none;
-  margin-bottom: 1rem;
-  font-size: 0.9375rem;
-}
-.feed-title {
-  font-size: 1.35rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-</style>

@@ -16,16 +16,9 @@
         Saisissez au moins 3 caractères
       </p>
 
-      <p v-if="!loading && searched && items.length === 0" class="search-hint">
-        Aucun résultat
-      </p>
+      <p v-if="!loading && searched && items.length === 0" class="search-hint">Aucun résultat</p>
 
-      <ItemCard
-        v-for="item in items"
-        :key="item.id"
-        :item
-        :highlight="query"
-      />
+      <ItemCard v-for="item in items" :key="item.id" :item :highlight="query" />
 
       <div v-if="nextCursor" ref="sentinel" class="sentinel">
         <span v-if="loading" class="search-hint">Chargement…</span>
