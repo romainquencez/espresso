@@ -1,6 +1,7 @@
 export default interface TimelineItem {
   id: string;
   feed_id: string;
+  source_title: string | null;
   feed_title: string | null;
   permalink: string;
   title: string;
