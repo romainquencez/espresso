@@ -16,7 +16,7 @@
     <div class="card__metadatas">
       <div class="card__metadata">
         <PhCoffeeBean />
-        <span>{{ item.feed_title }}</span>
+        <span>{{ item.source_title }} - {{ item.feed_title }}</span>
       </div>
 
       <div class="card__metadata" v-if="item.published_date">

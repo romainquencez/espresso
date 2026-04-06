@@ -42,6 +42,7 @@ export async function getFeedItems(
       i.id,
       f.id AS feed_id,
       f.title AS feed_title,
+      s.title AS source_title,
       i.permalink,
       i.title,
       i.description,
@@ -53,6 +54,7 @@ export async function getFeedItems(
       END AS image
     FROM item i
     JOIN feed f ON f.id = i.feed_id
+    JOIN source s ON s.id = f.source_id
     WHERE i.feed_id = $2
     ORDER BY i.published_date DESC, i.id ASC
     LIMIT $3

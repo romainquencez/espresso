@@ -47,6 +47,7 @@ export async function getItemsTimeline(
         i.id,
         f.id AS feed_id,
         f.title AS feed_title,
+        s.title AS source_title,
         i.permalink,
         i.title,
         i.description,
@@ -58,6 +59,7 @@ export async function getItemsTimeline(
         END AS image
       FROM item i
       JOIN feed f ON f.id = i.feed_id
+      JOIN source s ON s.id = f.source_id
       ORDER BY i.permalink, i.published_date DESC
     ) AS deduplicated
     WHERE true ${cursorClause}
