@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import fastifyEnv from "@fastify/env";
 import cors from "@fastify/cors";
+import cookie from "@fastify/cookie";
 import type { EnvConfig } from "./config.js";
 import { envSchema } from "./config.js";
 import databasePlugin from "./plugins/database.js";
@@ -9,6 +10,7 @@ import feedsRoutes from "./modules/feeds/routes.js";
 import sourcesRoutes from "./modules/sources/routes.js";
 import timelineRoutes from "./modules/timeline/routes.js";
 import searchRoutes from "./modules/search/routes.js";
+import authRoutes from "./modules/auth/routes.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -28,7 +30,11 @@ async function start() {
     origin: corsOrigin === "*" ? true : corsOrigin.split(","),
     methods: fastify.config.CORS_METHODS.split(","),
     allowedHeaders: fastify.config.CORS_ALLOWED_HEADERS.split(","),
+    credentials: true,
   });
+
+  // cookies
+  await fastify.register(cookie);
 
   // base de données
   await fastify.register(databasePlugin);
@@ -39,6 +45,7 @@ async function start() {
   // routes
   await fastify.register(
     async (app) => {
+      await app.register(authRoutes);
       await app.register(feedsRoutes);
       await app.register(sourcesRoutes);
       await app.register(timelineRoutes);

@@ -93,6 +93,10 @@ jobs:
             CORS_METHODS=${{ vars.CORS_METHODS }}
             CORS_ALLOWED_HEADERS=${{ vars.CORS_ALLOWED_HEADERS }}
             API_URL=${{ vars.API_URL }}
+            GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}
+            GOOGLE_CLIENT_SECRET=${{ secrets.GOOGLE_CLIENT_SECRET }}
+            JWT_SECRET=${{ secrets.JWT_SECRET }}
+            FRONTEND_URL=${{ vars.FRONTEND_URL }}
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           labels: ${{ steps.meta.outputs.labels }}
