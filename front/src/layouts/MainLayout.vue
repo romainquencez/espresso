@@ -10,7 +10,9 @@
         <span class="header__title">Espresso</span>
       </div>
     </router-link>
-    <div class="header__menu"></div>
+    <div class="header__menu">
+      <UserMenu />
+    </div>
   </header>
   <router-view />
   <nav class="navbar">
@@ -33,4 +35,5 @@
 
 <script setup lang="ts">
 import { PhCoffee, PhMagnifyingGlass, PhPackage } from '@phosphor-icons/vue'
+import UserMenu from '@/components/UserMenu.vue'
 </script>

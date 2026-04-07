@@ -18,7 +18,6 @@ const router = createRouter({
           path: '',
           name: 'accueil',
           meta: {
-            requiresAuth: true,
             title: 'Accueil',
           },
           component: HomePage,
@@ -28,7 +27,6 @@ const router = createRouter({
           path: 'recherche',
           name: 'recherche',
           meta: {
-            requiresAuth: true,
             title: 'Recherche',
           },
           component: SearchPage,
@@ -38,7 +36,6 @@ const router = createRouter({
           path: 'annuaire',
           name: 'annuaire',
           meta: {
-            requiresAuth: true,
             title: 'Annuaire',
           },
           component: FeedsPage,
@@ -48,7 +45,6 @@ const router = createRouter({
           path: 'annuaire/:id',
           name: 'source',
           meta: {
-            requiresAuth: true,
             title: 'Source',
           },
           component: SourcePage,
@@ -58,7 +54,6 @@ const router = createRouter({
           path: 'annuaire/:id/feed/:feedId',
           name: 'feed',
           meta: {
-            requiresAuth: true,
             title: 'Flux',
           },
           component: FeedPage,
