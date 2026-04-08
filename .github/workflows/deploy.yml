@@ -2,16 +2,6 @@ name: Déploiement
 on:
   push:
     branches: ["master"]
-    tags:
-      - 'v*'
-
-  workflow_dispatch:
-    inputs:
-      reference:
-        description: 'Nom de la version'
-        default: ''
-        required: true
-        type: string
 
 env:
   REGISTRY: ghcr.io
@@ -20,7 +10,7 @@ env:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment || 'production' }}
+    environment: 'production'
     permissions:
       contents: write
       packages: write
@@ -49,7 +39,7 @@ jobs:
           VITE_URL: ${{ vars.VITE_URL }}
           VITE_THEME_COLOR_LIGHT: ${{ vars.VITE_THEME_COLOR_LIGHT }}
           VITE_THEME_COLOR_DARK: ${{ vars.VITE_THEME_COLOR_DARK }}
-          VITE_VERSION: ${{ inputs.reference || github.ref_name }}
+          VITE_VERSION: ${{ github.sha }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
 
       # 5. Déploiement via rsync + SSH
@@ -120,4 +110,4 @@ jobs:
         with:
           allowUpdates: true
           generateReleaseNotes: true
-          tag: ${{ inputs.reference || github.ref_name }}
+          tag: ${{ github.sha }}
