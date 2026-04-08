@@ -1,9 +1,4 @@
-.user-menu {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.user-menu__trigger {
+[data-scope="menu"][data-part="trigger"] {
   display: flex;
   align-items: center;
   background: none;
@@ -26,17 +21,15 @@
   width: 2.5rem;
   height: 2.5rem;
 }
-.user-menu__dropdown {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin-top: 0.5rem;
+[data-scope="menu"][data-part="positioner"] {
+  z-index: 100;
+}
+[data-scope="menu"][data-part="content"] {
   min-width: 16rem;
   background-color: var(--card-bg-color);
   color: var(--card-text-color);
   border-radius: 0.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 100;
   overflow: hidden;
 }
 .user-menu__info {
@@ -54,7 +47,7 @@
   font-size: 0.75rem;
   color: var(--color-grey);
 }
-.user-menu__button {
+[data-scope="menu"][data-part="item"] {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -67,6 +60,6 @@
   color: var(--card-text-color);
   text-align: left;
 }
-.user-menu__button:hover {
+[data-scope="menu"][data-part="item"][data-highlighted] {
   background-color: var(--list-border-color);
 }
