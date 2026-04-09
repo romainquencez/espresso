@@ -103,10 +103,3 @@ jobs:
             docker compose pull
             docker compose up -d
             docker compose run --rm app npm run migrate
-
-      # 6. Création du tag sur git
-      - name: Tag commit
-        uses: tvdias/github-tagger@v0.0.1
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ github.sha }}
