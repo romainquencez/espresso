@@ -39,6 +39,12 @@ async function start() {
   // base de données
   await fastify.register(databasePlugin);
 
+  // version
+  fastify.addHook('onSend', (request, reply, payload, done) => {
+      reply.header("version", fastify.config.VERSION)
+      done()
+  })
+
   // dev
   if (process.env.NODE_ENV === "development") await fastify.register(devPlugin);
 
