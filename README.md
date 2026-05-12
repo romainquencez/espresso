@@ -19,3 +19,11 @@ docker compose run --rm back npm run migrate
 ```shell
  docker compose run --rm back npm run refresh
 ```
+
+## Nouvel index
+
+Lancer avec :
+
+```shell
+python3 -m http.server 8080
+```
