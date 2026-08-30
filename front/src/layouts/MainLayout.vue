@@ -15,10 +15,6 @@
           </svg>
           <span class="app-header__title">{{ appTitle }}</span>
         </RouterLink>
-
-        <div class="app-header__actions">
-          <UserMenu />
-        </div>
       </div>
     </header>
 
@@ -62,7 +58,6 @@
 import { onMounted, onUnmounted, ref, type Component as VueComponent } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { PhCoffee, PhMagnifyingGlass, PhPackage } from '@phosphor-icons/vue'
-import UserMenu from '@/components/UserMenu.vue'
 
 interface Tab {
   name: string

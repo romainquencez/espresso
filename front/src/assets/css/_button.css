@@ -57,24 +57,6 @@
   }
 }
 
-/* Variante teintée, pour les actions secondaires en tête de page */
-.button--soft {
-  background-color: var(--primary-soft);
-  color: var(--primary-soft-text);
-}
-
-@media (hover: hover) {
-  .button--soft:hover {
-    background-color: var(--primary-soft);
-    filter: brightness(0.97);
-  }
-}
-
-.button--icon {
-  width: 2.5rem;
-  padding-inline: 0;
-}
-
 /* Bouton retour, aligné à gauche du contenu */
 .button--back {
   height: 2.25rem;

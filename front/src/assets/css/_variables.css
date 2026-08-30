@@ -34,9 +34,6 @@
   --warm-900: hsl(24 14% 9%);
   --warm-950: hsl(24 16% 6%);
 
-  --red-500: hsl(2 72% 46%);
-  --green-500: hsl(150 45% 34%);
-
   /* ------------------------------------------------------------------
      Typographie
      ------------------------------------------------------------------ */
@@ -62,7 +59,6 @@
   --lh-relaxed: 1.62;
 
   --tracking-tight: -0.015em;
-  --tracking-wide: 0.02em;
   --tracking-caps: 0.07em;
 
   /* ------------------------------------------------------------------
@@ -108,7 +104,6 @@
   --text: var(--warm-900);
   --text-muted: var(--warm-500);
   --text-subtle: var(--warm-400);
-  --text-inverse: var(--warm-0);
 
   --border: var(--warm-200);
   --border-strong: var(--warm-300);
@@ -154,7 +149,6 @@
     --text: hsl(36 28% 95%);
     --text-muted: hsl(30 10% 62%);
     --text-subtle: hsl(28 8% 48%);
-    --text-inverse: var(--warm-950);
 
     --border: hsl(24 10% 19%);
     --border-strong: hsl(24 9% 27%);

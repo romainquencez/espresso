@@ -9,10 +9,6 @@ export const envSchema = {
     "POSTGRES_DB",
     "POSTGRES_HOST",
     "POSTGRES_PORT",
-    "GOOGLE_CLIENT_ID",
-    "GOOGLE_CLIENT_SECRET",
-    "JWT_SECRET",
-    "FRONTEND_URL",
     "VERSION",
   ],
   properties: {
@@ -28,10 +24,6 @@ export const envSchema = {
       default: "X-Requested-With,Content-Type,Accept,Origin,Authorization",
     }),
     API_URL: Type.String(),
-    GOOGLE_CLIENT_ID: Type.String(),
-    GOOGLE_CLIENT_SECRET: Type.String(),
-    JWT_SECRET: Type.String(),
-    FRONTEND_URL: Type.String(),
     VERSION: Type.String({ default: "" }),
   },
 };
@@ -47,9 +39,5 @@ export type EnvConfig = {
   CORS_METHODS: string;
   CORS_ALLOWED_HEADERS: string;
   API_URL: string;
-  GOOGLE_CLIENT_ID: string;
-  GOOGLE_CLIENT_SECRET: string;
-  JWT_SECRET: string;
-  FRONTEND_URL: string;
   VERSION: string;
 };
