@@ -17,7 +17,7 @@ espresso/
 ## Stack technique
 
 - **Backend** : Fastify 5, TypeScript, pg (requêtes SQL brutes paramétrées, pas d'ORM)
-- **Frontend** : Vue 3 (Composition API), Pinia, Axios, Vite 7, PWA
+- **Frontend** : Vue 3 (Composition API), Axios, Vite 7, PWA
 - **Base de données** : PostgreSQL 18 avec recherche plein texte française (tsvector, GIN index)
 - **Migrations** : node-pg-migrate (`back/migrations/`)
 - **CI/CD** : GitHub Actions, Docker multi-stage, déploiement sur tag `v*`

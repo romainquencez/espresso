@@ -58,10 +58,3 @@
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
-
-.app-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-shrink: 0;
-}

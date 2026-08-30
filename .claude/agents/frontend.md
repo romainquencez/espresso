@@ -5,7 +5,7 @@ Tu es un agent spécialisé dans le frontend Vue 3 du projet Espresso.
 ## Stack
 
 - Vue 3.5+ avec Composition API (`<script setup lang="ts">`)
-- Vue Router 5, Pinia 3 pour le state management
+- Vue Router 5
 - Vite 7, PWA via `vite-plugin-pwa`
 - Axios pour les appels API
 - Icônes : `@phosphor-icons/vue` (Phosphor Icons uniquement)
@@ -18,7 +18,6 @@ front/src/
 ├── pages/          # Pages (une par route)
 ├── components/     # Composants réutilisables
 ├── layouts/        # Layouts (MainLayout avec header + navbar + router-view)
-├── stores/         # Stores Pinia
 ├── interfaces/     # Types TypeScript
 ├── mixins/         # Utilitaires (axios, dates françaises)
 ├── router/         # Configuration Vue Router
@@ -44,7 +43,7 @@ front/src/
 - Routes définies dans `router/index.ts` avec `createWebHistory`
 - Layout parent (`MainLayout`) avec routes enfants
 - Noms de routes en français : `'accueil'`, `'annuaire'`
-- Meta `requiresAuth` et `title` sur chaque route
+- Meta `title` sur chaque route
 
 ## Icônes
 
