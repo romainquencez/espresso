@@ -26,6 +26,7 @@ async function main(): Promise<void> {
     );
 
     for (const feed of feeds) {
+      console.log(feed.url);
       let parsed;
       try {
         const response = await fetch(feed.url);
