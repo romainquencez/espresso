@@ -1,39 +1,115 @@
 <template>
-  <header class="header">
-    <router-link :to="{ name: 'accueil' }" custom v-slot="{ navigate }">
-      <div class="header__brand" @click="navigate">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="header__logo">
-          <path
-            d="M184 48C170.7 48 160 58.7 160 72C160 110.9 183.4 131.4 199.1 145.1L200.2 146.1C216.5 160.4 224 167.9 224 184C224 197.3 234.7 208 248 208C261.3 208 272 197.3 272 184C272 145.1 248.6 124.6 232.9 110.9L231.8 109.9C215.5 95.7 208 88.1 208 72C208 58.7 197.3 48 184 48zM128 256C110.3 256 96 270.3 96 288L96 480C96 533 139 576 192 576L384 576C425.8 576 461.4 549.3 474.5 512L480 512C550.7 512 608 454.7 608 384C608 313.3 550.7 256 480 256L128 256zM480 448L480 320C515.3 320 544 348.7 544 384C544 419.3 515.3 448 480 448zM320 72C320 58.7 309.3 48 296 48C282.7 48 272 58.7 272 72C272 110.9 295.4 131.4 311.1 145.1L312.2 146.1C328.5 160.4 336 167.9 336 184C336 197.3 346.7 208 360 208C373.3 208 384 197.3 384 184C384 145.1 360.6 124.6 344.9 110.9L343.8 109.9C327.5 95.7 320 88.1 320 72z"
-          />
-        </svg>
-        <span class="header__title">Espresso</span>
+  <div class="app">
+    <header class="app-header" :class="{ 'app-header--scrolled': scrolled }">
+      <div class="container app-header__inner">
+        <RouterLink :to="{ name: 'accueil' }" class="app-header__brand" aria-label="Accueil">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 640 640"
+            class="app-header__logo"
+            aria-hidden="true"
+          >
+            <path
+              d="M184 48C170.7 48 160 58.7 160 72C160 110.9 183.4 131.4 199.1 145.1L200.2 146.1C216.5 160.4 224 167.9 224 184C224 197.3 234.7 208 248 208C261.3 208 272 197.3 272 184C272 145.1 248.6 124.6 232.9 110.9L231.8 109.9C215.5 95.7 208 88.1 208 72C208 58.7 197.3 48 184 48zM128 256C110.3 256 96 270.3 96 288L96 480C96 533 139 576 192 576L384 576C425.8 576 461.4 549.3 474.5 512L480 512C550.7 512 608 454.7 608 384C608 313.3 550.7 256 480 256L128 256zM480 448L480 320C515.3 320 544 348.7 544 384C544 419.3 515.3 448 480 448zM320 72C320 58.7 309.3 48 296 48C282.7 48 272 58.7 272 72C272 110.9 295.4 131.4 311.1 145.1L312.2 146.1C328.5 160.4 336 167.9 336 184C336 197.3 346.7 208 360 208C373.3 208 384 197.3 384 184C384 145.1 360.6 124.6 344.9 110.9L343.8 109.9C327.5 95.7 320 88.1 320 72z"
+            />
+          </svg>
+          <span class="app-header__title">{{ appTitle }}</span>
+        </RouterLink>
+
+        <div class="app-header__actions">
+          <UserMenu />
+        </div>
       </div>
-    </router-link>
-    <div class="header__menu">
-      <UserMenu />
-    </div>
-  </header>
-  <router-view />
-  <nav class="navbar">
-    <router-link :to="{ name: 'accueil' }" class="navbar__item">
-      <PhCoffee />
-      <span>Flux</span>
-    </router-link>
+    </header>
 
-    <router-link :to="{ name: 'recherche' }" class="navbar__item">
-      <PhMagnifyingGlass />
-      <span>Recherche</span>
-    </router-link>
+    <main class="app__main">
+      <RouterView v-slot="{ Component }">
+        <transition name="page" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </RouterView>
+    </main>
 
-    <router-link :to="{ name: 'annuaire' }" class="navbar__item">
-      <PhPackage />
-      <span>Annuaire</span>
-    </router-link>
-  </nav>
+    <nav class="tabbar" aria-label="Navigation principale">
+      <RouterLink
+        v-for="tab in tabs"
+        :key="tab.name"
+        :to="{ name: tab.name }"
+        custom
+        v-slot="{ href, navigate }"
+      >
+        <a
+          :href="href"
+          class="tabbar__item"
+          :class="{ 'router-link-exact-active': isTabActive(tab) }"
+          :aria-current="isTabActive(tab) ? 'page' : undefined"
+          @click="onTabClick($event, tab, navigate)"
+        >
+          <component
+            :is="tab.icon"
+            class="tabbar__icon"
+            :weight="isTabActive(tab) ? 'fill' : 'regular'"
+            aria-hidden="true"
+          />
+          <span class="tabbar__label">{{ tab.label }}</span>
+        </a>
+      </RouterLink>
+    </nav>
+  </div>
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref, type Component as VueComponent } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { PhCoffee, PhMagnifyingGlass, PhPackage } from '@phosphor-icons/vue'
 import UserMenu from '@/components/UserMenu.vue'
+
+interface Tab {
+  name: string
+  label: string
+  icon: VueComponent
+  /** Préfixe d'URL couvert par l'onglet, pour rester allumé sur les pages filles. */
+  root: string
+}
+
+const tabs: Tab[] = [
+  { name: 'accueil', label: 'Flux', icon: PhCoffee, root: '/' },
+  { name: 'recherche', label: 'Recherche', icon: PhMagnifyingGlass, root: '/recherche' },
+  { name: 'annuaire', label: 'Annuaire', icon: PhPackage, root: '/annuaire' },
+]
+
+const appTitle = import.meta.env.VITE_TITLE || 'Espresso'
+
+const route = useRoute()
+const scrolled = ref(false)
+
+function isTabActive(tab: Tab): boolean {
+  return tab.root === '/' ? route.path === '/' : route.path.startsWith(tab.root)
+}
+
+/** Onglet déjà actif : on remonte en haut, comme le fait iOS. */
+function onTabClick(
+  event: MouseEvent,
+  tab: Tab,
+  navigate: (e?: MouseEvent) => void | Promise<unknown>,
+): void {
+  if (isTabActive(tab) && route.name === tab.name) {
+    event.preventDefault()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  // On transmet l'événement : c'est lui qui neutralise la navigation native du lien.
+  navigate(event)
+}
+
+function onScroll(): void {
+  scrolled.value = window.scrollY > 4
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>

@@ -22,7 +22,7 @@
               class="user-menu__avatar user-menu__avatar--large"
               referrerpolicy="no-referrer"
             />
-            <div>
+            <div class="user-menu__identity">
               <div class="user-menu__name">{{ authStore.user?.name }}</div>
               <div class="user-menu__email">{{ authStore.user?.email }}</div>
             </div>

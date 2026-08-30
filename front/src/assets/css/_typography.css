@@ -3,4 +3,41 @@
   src:
     local('Hunters'),
     url('@/assets/fonts/hunters.otf') format('opentype');
+  font-display: swap;
+}
+
+/* Titres de page — grotesque serré, très lisible sur petit écran */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.page-subtitle {
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+/* Intertitre discret, façon rubrique de journal */
+.eyebrow {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+mark {
+  background-color: var(--mark-bg);
+  color: var(--mark-text);
+  border-radius: 0.25rem;
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }

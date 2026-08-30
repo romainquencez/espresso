@@ -1,58 +1,186 @@
 :root {
-  /* couleurs */
-  --color-primary: hsl(24.64 33.73 32.55%);
-  --color-link: hsl(204.64 33.73 32.55%);
-  --color-success: hsl(144.64 33.73 32.55%);
-  --color-warning: hsl(54.46 34.03 37.45%);
-  --color-danger: hsl(354.68 95.18 32.55%);
-  --color-info: hsl(174.64 33.73 32.55%);
-  --color-white: hsl(0, 0%, 100%);
-  --color-black: hsl(0, 0%, 0%);
-  --color-silver: hsl(252, 23.81%, 95.88%);
-  --color-granite: hsl(0, 0%, 91.76%);
-  --color-grey: hsl(0, 0%, 40%);
-  --color-charcoal: hsl(240, 3.45%, 11.37%);
+  color-scheme: light dark;
 
-  /* éléments en mode clair */
-  --bg-color: var(--color-white);
-  --text-color: var(--color-black);
+  /* ------------------------------------------------------------------
+     Palette brute — « espresso » (brun torréfié) + « crema » (ambre)
+     ------------------------------------------------------------------ */
+  --brand-900: hsl(20 45% 13%);
+  --brand-800: hsl(21 46% 19%);
+  --brand-700: hsl(22 47% 26%);
+  --brand-600: hsl(23 48% 33%);
+  --brand-500: hsl(24 50% 41%);
+  --brand-400: hsl(26 55% 54%);
+  --brand-300: hsl(28 62% 68%);
+  --brand-200: hsl(30 68% 82%);
+  --brand-100: hsl(32 72% 91%);
+  --brand-50: hsl(34 76% 96%);
 
-  --body-bg-color: var(--color-silver);
+  --crema-600: hsl(34 88% 42%);
+  --crema-500: hsl(36 92% 52%);
+  --crema-400: hsl(38 95% 62%);
 
-  --card-bg-color: var(--color-white);
-  --card-text-color: var(--color-black);
+  /* neutres légèrement chauds, pour rester dans la famille du café */
+  --warm-0: hsl(36 44% 99%);
+  --warm-50: hsl(33 34% 97%);
+  --warm-100: hsl(32 26% 94%);
+  --warm-200: hsl(30 20% 89%);
+  --warm-300: hsl(28 15% 79%);
+  --warm-400: hsl(26 11% 62%);
+  --warm-500: hsl(25 9% 46%);
+  --warm-600: hsl(24 10% 36%);
+  --warm-700: hsl(24 11% 25%);
+  --warm-800: hsl(24 12% 16%);
+  --warm-850: hsl(24 13% 12%);
+  --warm-900: hsl(24 14% 9%);
+  --warm-950: hsl(24 16% 6%);
 
-  --list-bg-color: var(--color-white);
-  --list-text-color: var(--color-black);
-  --list-border-color: var(--color-granite);
+  --red-500: hsl(2 72% 46%);
+  --green-500: hsl(150 45% 34%);
 
-  --header-bg-color: var(--color-primary);
-  --header-text-color: var(--color-white);
+  /* ------------------------------------------------------------------
+     Typographie
+     ------------------------------------------------------------------ */
+  --font-sans:
+    Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue',
+    Helvetica, Arial, sans-serif;
+  --font-serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-display: Hunters, var(--font-serif);
 
-  --navbar-text-color: var(--color-black);
-  --navbar-bg-color: rgba(255, 255, 255, 0.75);
-  --navbar-border-color: var(--color-granite);
-  --navbar-active-color: var(--color-granite);
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.0625rem, 0.99rem + 0.4vw, 1.1875rem);
+  --fs-xl: clamp(1.1875rem, 1.06rem + 0.65vw, 1.4375rem);
+  --fs-2xl: clamp(1.375rem, 1.18rem + 0.95vw, 1.75rem);
+  --fs-3xl: clamp(1.625rem, 1.33rem + 1.45vw, 2.25rem);
 
-  /* éléments en mode sombre */
-  @media (prefers-color-scheme: dark) {
-    --bg-color: var(--color-black);
-    --text-color: var(--color-white);
+  --lh-tight: 1.18;
+  --lh-snug: 1.32;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.62;
 
-    --body-bg-color: var(--color-black);
+  --tracking-tight: -0.015em;
+  --tracking-wide: 0.02em;
+  --tracking-caps: 0.07em;
 
-    --card-bg-color: var(--color-charcoal);
-    --card-text-color: var(--color-white);
+  /* ------------------------------------------------------------------
+     Rayons, espacements, élévation, mouvement
+     ------------------------------------------------------------------ */
+  --r-xs: 0.5rem;
+  --r-sm: 0.75rem;
+  --r-md: 1rem;
+  --r-lg: 1.25rem;
+  --r-xl: 1.5rem;
+  --r-2xl: 1.75rem;
+  --r-full: 999px;
 
-    --list-bg-color: var(--color-charcoal);
-    --list-text-color: var(--color-white);
-    --list-border-color: var(--color-grey);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 130ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
 
-    --header-text-color: var(--color-black);
+  /* ------------------------------------------------------------------
+     Gabarit & zones sûres iOS (encoche, barre d'accueil, paysage)
+     ------------------------------------------------------------------ */
+  --app-width: 40rem;
+  --gutter: 1rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --header-h: 3.25rem;
+  --tabbar-h: 3.5rem;
+  /* hauteur réservée sous le contenu pour la barre d'onglets flottante */
+  --tabbar-space: calc(var(--tabbar-h) + var(--safe-bottom) + 2.25rem);
 
-    --navbar-text-color: var(--color-white);
-    --navbar-bg-color: rgba(0, 0, 0, 0.75);
-    --navbar-border-color: var(--color-grey);
-    --navbar-active-color: var(--color-grey);
+  /* ------------------------------------------------------------------
+     Jetons sémantiques — mode clair
+     ------------------------------------------------------------------ */
+  --bg: var(--warm-50);
+  --bg-elevated: var(--warm-0);
+  --surface: var(--warm-0);
+  --surface-2: var(--warm-100);
+  --surface-hover: var(--warm-100);
+
+  --text: var(--warm-900);
+  --text-muted: var(--warm-500);
+  --text-subtle: var(--warm-400);
+  --text-inverse: var(--warm-0);
+
+  --border: var(--warm-200);
+  --border-strong: var(--warm-300);
+  --hairline: rgba(60, 45, 35, 0.1);
+
+  --primary: var(--brand-600);
+  --primary-hover: var(--brand-700);
+  --primary-contrast: var(--warm-0);
+  --primary-soft: var(--brand-100);
+  --primary-soft-text: var(--brand-700);
+
+  --accent: var(--crema-600);
+  --accent-soft: hsl(38 92% 90%);
+
+  --mark-bg: hsl(44 95% 78%);
+  --mark-text: var(--warm-900);
+
+  --glass-bg: rgba(252, 250, 247, 0.72);
+  --glass-border: rgba(60, 45, 35, 0.09);
+
+  --shadow-xs: 0 1px 2px rgba(45, 32, 22, 0.05);
+  --shadow-sm: 0 1px 2px rgba(45, 32, 22, 0.05), 0 2px 6px rgba(45, 32, 22, 0.05);
+  --shadow-md: 0 2px 4px rgba(45, 32, 22, 0.05), 0 8px 20px rgba(45, 32, 22, 0.07);
+  --shadow-lg: 0 4px 8px rgba(45, 32, 22, 0.06), 0 16px 40px rgba(45, 32, 22, 0.11);
+
+  --skeleton-base: var(--warm-100);
+  --skeleton-shine: rgba(255, 255, 255, 0.85);
+
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary);
+}
+
+/* ------------------------------------------------------------------
+   Jetons sémantiques — mode sombre
+   ------------------------------------------------------------------ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--warm-950);
+    --bg-elevated: var(--warm-900);
+    --surface: hsl(24 13% 10%);
+    --surface-2: hsl(24 12% 14%);
+    --surface-hover: hsl(24 12% 16%);
+
+    --text: hsl(36 28% 95%);
+    --text-muted: hsl(30 10% 62%);
+    --text-subtle: hsl(28 8% 48%);
+    --text-inverse: var(--warm-950);
+
+    --border: hsl(24 10% 19%);
+    --border-strong: hsl(24 9% 27%);
+    --hairline: rgba(255, 236, 214, 0.09);
+
+    --primary: var(--brand-300);
+    --primary-hover: var(--brand-200);
+    --primary-contrast: var(--warm-950);
+    --primary-soft: hsl(24 30% 17%);
+    --primary-soft-text: var(--brand-200);
+
+    --accent: var(--crema-400);
+    --accent-soft: hsl(34 40% 18%);
+
+    --mark-bg: hsl(38 70% 32%);
+    --mark-text: hsl(40 60% 94%);
+
+    --glass-bg: rgba(18, 15, 13, 0.7);
+    --glass-border: rgba(255, 236, 214, 0.08);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.5), 0 10px 24px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 6px 12px rgba(0, 0, 0, 0.55), 0 20px 48px rgba(0, 0, 0, 0.55);
+
+    --skeleton-base: hsl(24 12% 14%);
+    --skeleton-shine: rgba(255, 255, 255, 0.06);
   }
 }
