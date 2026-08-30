@@ -297,3 +297,84 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Desktop — le fil passe en grille, la « une » occupe toute la largeur
+   ------------------------------------------------------------------ */
+@media (min-width: 60rem) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Cartes d'une même rangée à hauteur égale : les pieds s'alignent */
+  .card__body {
+    flex: 1;
+  }
+
+  .card__title {
+    font-size: var(--fs-xl);
+  }
+
+  /* La « une » prend la rangée entière, image à gauche, texte à droite */
+  .card--featured {
+    grid-column: 1 / -1;
+  }
+
+  .card--featured.card--media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .card--featured.card--media .card__media {
+    grid-row: 1 / -1;
+    height: 100%;
+  }
+
+  .card--featured.card--media .card__image {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .card--featured .card__body {
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.75rem 1.75rem 1rem;
+  }
+
+  .card--featured .card__footer {
+    padding: 0 1.75rem 1.5rem;
+  }
+
+  .card--featured .card__description {
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+
+  /* Les pieds de carte ne portent que deux actions : inutile de les étirer */
+  .card__action {
+    flex: 0 1 auto;
+  }
+}
+
+@media (min-width: 60rem) and (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 82rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card--featured.card--media {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .card--featured .card__title {
+    font-size: var(--fs-3xl);
+  }
+}

@@ -73,3 +73,14 @@
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   backdrop-filter: saturate(180%) blur(18px);
 }
+
+/* ------------------------------------------------------------------
+   Desktop — un champ pleine largeur serait démesuré sur une colonne
+   large : on le recentre à une largeur de lecture
+   ------------------------------------------------------------------ */
+@media (min-width: 60rem) {
+  .search-field {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+}

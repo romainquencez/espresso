@@ -136,6 +136,28 @@
 }
 
 /* ------------------------------------------------------------------
+   Paliers desktop — deux ruptures, réutilisées telles quelles dans les
+   fichiers de composants :
+     60rem (960 px)  : la colonne s'élargit, les cartes passent sur 2 colonnes
+     82rem (1312 px) : 3 colonnes, listes de l'annuaire sur 2 colonnes
+   ------------------------------------------------------------------ */
+@media (min-width: 60rem) {
+  :root {
+    --app-width: 58rem;
+    --gutter: 1.5rem;
+    /* la barre d'onglets est compacte sur desktop : moins de réserve dessous */
+    --tabbar-space: calc(var(--tabbar-h) + 2rem);
+  }
+}
+
+@media (min-width: 82rem) {
+  :root {
+    --app-width: 78rem;
+    --gutter: 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------
    Jetons sémantiques — mode sombre
    ------------------------------------------------------------------ */
 @media (prefers-color-scheme: dark) {

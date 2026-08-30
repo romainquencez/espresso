@@ -104,3 +104,31 @@ button.list__item:active {
   text-transform: uppercase;
   color: var(--text-subtle);
 }
+
+/* ------------------------------------------------------------------
+   Desktop large — les listes (annuaire, flux d'une source) se plient en
+   deux colonnes : elles atteignent vite plusieurs dizaines d'entrées
+   ------------------------------------------------------------------ */
+@media (min-width: 82rem) {
+  /* Au moins quatre entrées, sinon une liste courte se retrouverait
+     tassée dans la colonne de gauche avec une moitié vide à droite. */
+  .list:has(.list__item:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Le filet court désormais sur toute la largeur de la cellule */
+  .list:has(.list__item:nth-child(4)) .list__item + .list__item::before {
+    left: 0;
+  }
+
+  /* Première entrée de la colonne de droite : pas de filet au-dessus */
+  .list:has(.list__item:nth-child(4)) .list__item:nth-child(2)::before {
+    display: none;
+  }
+
+  /* Séparation verticale entre les deux colonnes */
+  .list:has(.list__item:nth-child(4)) .list__item:nth-child(even) {
+    box-shadow: inset 1px 0 0 var(--hairline);
+  }
+}
