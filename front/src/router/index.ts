@@ -8,6 +8,11 @@ import SearchPage from '@/pages/SearchPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  // Retour arrière : on restitue la position de lecture, sinon on repart du haut.
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    return { top: 0 }
+  },
   routes: [
     {
       path: '',
@@ -58,9 +63,21 @@ const router = createRouter({
           },
           component: FeedPage,
         },
+        // URL inconnue : on renvoie vers le fil plutôt qu'un écran vide
+        {
+          path: ':pathMatch(.*)*',
+          redirect: { name: 'accueil' },
+        },
       ],
     },
   ],
+})
+
+const appTitle = import.meta.env.VITE_TITLE ?? 'Espresso'
+
+router.afterEach((to) => {
+  const pageTitle = to.meta.title as string | undefined
+  document.title = pageTitle ? `${pageTitle} · ${appTitle}` : appTitle
 })
 
 export default router

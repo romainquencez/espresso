@@ -1,0 +1,91 @@
+/* Squelettes de chargement — même gabarit que le contenu réel,
+   pour éviter tout saut de mise en page à l'arrivée des données */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+  border-radius: var(--r-xs);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    var(--skeleton-shine) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.4s var(--ease-out) infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.skeleton-card__media {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.skeleton-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem 1.125rem;
+}
+
+.skeleton-line {
+  height: 0.75rem;
+  border-radius: var(--r-full);
+}
+
+.skeleton-line--meta {
+  height: 0.6875rem;
+  width: 45%;
+}
+
+.skeleton-line--title {
+  height: 1.0625rem;
+  width: 92%;
+}
+
+.skeleton-line--title-2 {
+  height: 1.0625rem;
+  width: 68%;
+}
+
+.skeleton-line--text {
+  width: 100%;
+}
+
+.skeleton-line--text-2 {
+  width: 80%;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+}
+
+.skeleton-row + .skeleton-row {
+  border-top: 1px solid var(--hairline);
+}

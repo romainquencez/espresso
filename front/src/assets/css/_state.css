@@ -1,0 +1,96 @@
+/* États vides, erreurs et indicateurs de chargement */
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.state__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: var(--r-full);
+  background-color: var(--primary-soft);
+  color: var(--primary-soft-text);
+}
+
+.state__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.state__icon--danger {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.state__title {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.state__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  color: var(--text-muted);
+  max-width: 26rem;
+  text-wrap: pretty;
+}
+
+.state .button {
+  align-self: center;
+  margin-top: 0.5rem;
+}
+
+/* Sentinelle de pagination infinie */
+.sentinel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  color: var(--text-subtle);
+  font-size: var(--fs-xs);
+}
+
+.hint {
+  text-align: center;
+  color: var(--text-subtle);
+  font-size: var(--fs-sm);
+  padding-block: 0.5rem;
+}
+
+/* Petit indicateur circulaire */
+.spinner {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--r-full);
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--primary);
+  animation: spin 700ms linear infinite;
+}
+
+/* Fin de liste : filet + libellé centré */
+.end-of-list {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 1rem 0.25rem;
+  color: var(--text-subtle);
+  font-size: var(--fs-xs);
+}
+
+.end-of-list::before,
+.end-of-list::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--hairline);
+}

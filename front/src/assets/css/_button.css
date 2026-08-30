@@ -1,20 +1,94 @@
 .button {
-  padding: 0.75rem 1rem;
-  display: flex;
-  gap: 0.75rem;
-  border: 1px solid var(--color-primary);
-  color: var(--text-color);
-  background-color: var(--color-primary);
-  border-radius: 1rem;
-  align-self: start;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  white-space: nowrap;
+  align-self: flex-start;
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
 
-  &[disabled] {
-    opacity: 0.6;
-    cursor: not-allowed;
+.button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background-color: var(--primary-hover);
   }
 }
-.button span {
-  flex: 1;
+
+.button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button__icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+/* Variante discrète, posée sur le fond de page */
+.button--ghost {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text-muted);
+  box-shadow: var(--shadow-xs);
+}
+
+@media (hover: hover) {
+  .button--ghost:hover {
+    background-color: var(--surface-hover);
+    color: var(--text);
+  }
+}
+
+/* Variante teintée, pour les actions secondaires en tête de page */
+.button--soft {
+  background-color: var(--primary-soft);
+  color: var(--primary-soft-text);
+}
+
+@media (hover: hover) {
+  .button--soft:hover {
+    background-color: var(--primary-soft);
+    filter: brightness(0.97);
+  }
+}
+
+.button--icon {
+  width: 2.5rem;
+  padding-inline: 0;
+}
+
+/* Bouton retour, aligné à gauche du contenu */
+.button--back {
+  height: 2.25rem;
+  padding-inline: 0.875rem 1rem;
+  margin-left: -0.25rem;
+}
+
+/* Rotation continue pendant un chargement */
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
