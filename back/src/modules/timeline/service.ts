@@ -26,15 +26,23 @@ export async function getItemsTimeline(
   db: pg.Pool,
   apiUrl: string,
   cursor?: string,
+  categoryId?: string,
 ): Promise<TimelineResponse> {
-  const cursorClause = cursor
-    ? `AND (published_date < $2 OR (published_date = $2 AND id > $3))`
-    : "";
-
   const params: unknown[] = [apiUrl];
+
+  let categoryClause = "";
+  if (categoryId) {
+    params.push(categoryId);
+    categoryClause = `WHERE f.category_id = $${params.length}`;
+  }
+
+  let cursorClause = "";
   if (cursor) {
     const decoded = decodeCursor(cursor);
     params.push(decoded.publishedDate, decoded.id);
+    const dateParam = `$${params.length - 1}`;
+    const idParam = `$${params.length}`;
+    cursorClause = `AND (published_date < ${dateParam} OR (published_date = ${dateParam} AND id > ${idParam}))`;
   }
 
   const sizeParam = `$${params.length + 1}`;
@@ -60,6 +68,7 @@ export async function getItemsTimeline(
       FROM item i
       JOIN feed f ON f.id = i.feed_id
       JOIN source s ON s.id = f.source_id
+      ${categoryClause}
       ORDER BY i.permalink, i.published_date DESC
     ) AS deduplicated
     WHERE true ${cursorClause}
