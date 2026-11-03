@@ -7,7 +7,7 @@ import {
   downloadAndProcessImage,
 } from "./thumbnail.js";
 
-const IMAGE_BATCH_SIZE = 5;
+const IMAGE_BATCH_SIZE = 2;
 
 async function main(): Promise<void> {
   const pool = new Pool({

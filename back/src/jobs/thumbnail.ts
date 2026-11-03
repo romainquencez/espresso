@@ -5,6 +5,11 @@ import path from "node:path";
 
 const THUMBNAILS_DIR = path.resolve("/opt/app/thumbnails");
 const WIDTH = 1284;
+// Limite la consommation mémoire de libvips (OOM sur le VPS)
+const MAX_INPUT_PIXELS = 40_000_000;
+
+sharp.concurrency(1);
+sharp.cache(false);
 
 export async function ensureThumbnailsDir(): Promise<void> {
   await mkdir(THUMBNAILS_DIR, { recursive: true });
@@ -25,9 +30,9 @@ export async function downloadAndProcessImage(
     const filename = `${randomUUID()}.avif`;
     const outputPath = path.join(THUMBNAILS_DIR, filename);
 
-    await sharp(buffer)
-      .resize({ width: WIDTH })
-      .avif()
+    await sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS })
+      .resize({ width: WIDTH, withoutEnlargement: true })
+      .avif({ effort: 2 })
       .toFile(outputPath);
 
     return filename;
