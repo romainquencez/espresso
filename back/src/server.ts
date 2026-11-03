@@ -5,6 +5,7 @@ import type { EnvConfig } from "./config.js";
 import { envSchema } from "./config.js";
 import databasePlugin from "./plugins/database.js";
 import devPlugin from "./plugins/dev.js";
+import categoriesRoutes from "./modules/categories/routes.js";
 import feedsRoutes from "./modules/feeds/routes.js";
 import sourcesRoutes from "./modules/sources/routes.js";
 import timelineRoutes from "./modules/timeline/routes.js";
@@ -45,6 +46,7 @@ async function start() {
   // routes
   await fastify.register(
     async (app) => {
+      await app.register(categoriesRoutes);
       await app.register(feedsRoutes);
       await app.register(sourcesRoutes);
       await app.register(timelineRoutes);

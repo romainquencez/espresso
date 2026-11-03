@@ -4,6 +4,7 @@ import { getItemsTimeline } from "./service.js";
 
 const timelineQuerySchema = Type.Object({
   cursor: Type.Optional(Type.String()),
+  category: Type.Optional(Type.String({ format: "uuid" })),
 });
 
 export default async function timelineRoutes(fastify: FastifyInstance) {
@@ -15,8 +16,11 @@ export default async function timelineRoutes(fastify: FastifyInstance) {
       },
     },
     async (request) => {
-      const { cursor } = request.query as { cursor?: string };
-      return getItemsTimeline(fastify.db, fastify.config.API_URL, cursor);
+      const { cursor, category } = request.query as {
+        cursor?: string;
+        category?: string;
+      };
+      return getItemsTimeline(fastify.db, fastify.config.API_URL, cursor, category);
     },
   );
 }

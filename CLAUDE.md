@@ -25,7 +25,9 @@ espresso/
 ## Backend (`back/`)
 
 Structure modulaire par feature dans `back/src/modules/` :
-- `feeds/` — Liste des flux actifs (`GET /api/feeds`)
+- `categories/` — Liste des catégories triées par `"order"` (`GET /api/categories`)
+- `feeds/` — Liste des flux actifs (`GET /api/feeds`) et items d'un flux (`GET /api/feeds/:id/items`)
+- `sources/` — Liste des sources (`GET /api/sources`) et détail d'une source avec ses flux (`GET /api/sources/:id`)
 - `timeline/` — 50 items les plus récents (`GET /api/timeline`)
 - `search/` — Recherche plein texte avec pagination cursor (`GET /api/search?q=...&cursor=...`)
 
@@ -42,7 +44,7 @@ Le job de refresh (`back/src/jobs/refresh.ts`) parse les flux RSS et insère les
 
 ## Base de données
 
-4 tables : `source` → `feed` → `item` → `enclosure`. Clés primaires UUID (uuidv7). Colonne `search_vector` générée automatiquement sur `item` pour la recherche plein texte française.
+5 tables : `source` → `feed` → `item` → `enclosure`, et `category` (un flux appartient à au plus une catégorie via `feed.category_id` ; colonne `"order"` pour l'affichage, mot réservé à toujours mettre entre guillemets). Clés primaires UUID (uuidv7). Colonne `search_vector` générée automatiquement sur `item` pour la recherche plein texte française.
 
 ## Commandes de développement
 
