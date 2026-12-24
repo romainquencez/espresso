@@ -49,6 +49,7 @@ Le job de refresh (`back/src/jobs/refresh.ts`) parse les flux RSS et insère les
 ## Commandes de développement
 
 ```bash
+cp back/.env.example back/.env && cp front/.env.example front/.env  # Première fois (les .env ne sont pas versionnés)
 docker compose up -d                              # Démarrer les services
 docker compose run --rm back npm run migrate      # Lancer les migrations
 docker compose run --rm back npm run refresh      # Rafraîchir les flux RSS

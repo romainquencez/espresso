@@ -3,6 +3,8 @@
 ## Installation
 
 ```shell
+cp back/.env.example back/.env
+cp front/.env.example front/.env
 docker compose up -d
 ```
 
